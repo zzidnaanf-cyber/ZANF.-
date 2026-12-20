@@ -1,0 +1,3413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIDNA'S DRAMA DIARY 🌸</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       THEME TOKENS & CUSTOM STYLING FOR ZIDNA'S DRAMA DIARY 🌸
+       ========================================================================= */
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff1f5 0%, #fdf4ff 48%, #eff6ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --text-main: #1e293b;
+      --accent-pink: #ec4899;
+      --accent-purple: #8b5cf6;
+      --accent-sky: #0ea5e9;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-gradient: linear-gradient(135deg, #1a1025 0%, #14192b 50%, #1d1128 100%);
+      }
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      padding-bottom: 5.5rem; /* Space for fixed 4-page bottom quick navigation */
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 12px 32px -12px rgba(236, 72, 153, 0.16), 0 4px 12px -4px rgba(139, 92, 246, 0.08);
+    }
+
+    .cheerful-btn {
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .cheerful-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+    .cheerful-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Custom scrollbar for pleasant diary feel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(252, 231, 243, 0.5);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(244, 114, 182, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(236, 72, 153, 0.7);
+    }
+
+    /* Unified Note Sheet Backgrounds */
+    .note-theme-pastel-pink {
+      background-color: #fff5f7;
+      background-image: radial-gradient(#fbcfe8 1.2px, transparent 1.2px);
+      background-size: 20px 20px;
+    }
+    .note-theme-lavender-grid {
+      background-color: #faf5ff;
+      background-image:
+        linear-gradient(to right, rgba(216, 180, 254, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(216, 180, 254, 0.35) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .note-theme-mint-lines {
+      background-color: #f0fdf4;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(134, 239, 172, 0.55) 32px
+      );
+    }
+    .note-theme-warm-cream {
+      background-color: #fffbeb;
+      background-image: radial-gradient(#fde68a 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .note-theme-sky-breeze {
+      background-color: #f0f9ff;
+      background-image: radial-gradient(#bae6fd 1.25px, transparent 1.25px);
+      background-size: 20px 20px;
+    }
+
+    /* Frameless sticker styling: no box, no border, no close button */
+    .frameless-sticker {
+      position: absolute;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      cursor: grab;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.16));
+      transition: transform 0.1s ease;
+    }
+    .frameless-sticker:active {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+  </style>
+</head>
+<body>
+  <!-- =======================================================================
+       TOP HEADER & BACKUP / RESTORE BAR
+       ======================================================================= -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-pink-100 shadow-2xs">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="text-left group focus:outline-none"
+      >
+        <h1 class="text-xl sm:text-2xl font-black tracking-wide uppercase bg-gradient-to-r from-pink-600 via-purple-600 to-sky-600 bg-clip-text text-transparent">
+          ZIDNA'S DRAMA DIARY 🌸
+        </h1>
+        <p class="text-[11px] font-medium text-slate-500">
+          Buku harian drama, OST Spotify, spin watchlist & catatan estetik
+        </p>
+      </button>
+
+      <!-- Backup & Restore Actions -->
+      <div class="flex items-center gap-2">
+        <span id="storage-status-badge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          ● Tersimpan Otomatis
+        </span>
+        <button
+          type="button"
+          onclick="exportBackupData()"
+          class="cheerful-btn px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold shadow-xs flex items-center gap-1.5"
+          title="Unduh file cadangan JSON"
+        >
+          <span>💾</span>
+          <span>Backup</span>
+        </button>
+        <label
+          class="cheerful-btn cursor-pointer px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-xs font-bold shadow-xs flex items-center gap-1.5"
+          title="Pulihkan data dari file cadangan JSON"
+        >
+          <span>📂</span>
+          <span>Restore</span>
+          <input id="restore-file-input" type="file" accept="application/json,.json" onchange="importBackupData(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN CONTENT CONTAINER
+       ======================================================================= -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 space-y-6">
+
+    <!-- =====================================================================
+         PAGE 1: HALAMAN PEMBUKA
+         - Fitting welcome title
+         - Currently playing track & saved songs list (kept in a persistent
+           container so playback never dies when navigating between pages)
+         - Compact quick-navigation boxes for each page
+         ===================================================================== -->
+    <section id="page-home" class="page-view space-y-6">
+      <!-- Welcome Hero & Quick Page Boxes -->
+      <div class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
+        <div class="space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-pink-100 text-pink-700">
+            ✨ RUANG KECIL PENUH CERITA DRAMA
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-slate-800">
+            SELAMAT DATANG DI HALAMAN PEMBUKA 🌸
+          </h2>
+          <p class="text-sm text-slate-600 max-w-2xl">
+            Putar lagu favoritmu sambil menjelajah daftar drama, mengundi tontonan di spin watchlist, atau menulis catatan estetik per judul.
+          </p>
+        </div>
+
+        <!-- Compact Quick Navigation Boxes for Each Page -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('dramas')"
+            class="cheerful-btn text-left p-2.5 sm:p-3.5 rounded-xl bg-gradient-to-br from-pink-50 to-rose-100/80 border border-pink-200 hover:border-pink-400 transition"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-lg sm:text-xl">🎬</span>
+              <span id="home-count-dramas" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-pink-500 text-white">0</span>
+            </div>
+            <div class="font-extrabold uppercase text-[11px] sm:text-xs text-slate-800 truncate">DAFTAR DRAMA</div>
+            <p class="hidden sm:block text-[11px] text-slate-600 mt-0.5 truncate">Koleksi drama, cast & OST</p>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('spin')"
+            class="cheerful-btn text-left p-2.5 sm:p-3.5 rounded-xl bg-gradient-to-br from-purple-50 to-indigo-100/80 border border-purple-200 hover:border-purple-400 transition"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-lg sm:text-xl">🎡</span>
+              <span id="home-count-spin" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-600 text-white">0</span>
+            </div>
+            <div class="font-extrabold uppercase text-[11px] sm:text-xs text-slate-800 truncate">SPIN WATCHLIST</div>
+            <p class="hidden sm:block text-[11px] text-slate-600 mt-0.5 truncate">Putar roda undian tontonan</p>
+          </button>
+
+          <button
+            type="button"
+            onclick="navigateTo('notes')"
+            class="cheerful-btn text-left p-2.5 sm:p-3.5 rounded-xl bg-gradient-to-br from-sky-50 to-cyan-100/80 border border-sky-200 hover:border-sky-400 transition"
+          >
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-lg sm:text-xl">📝</span>
+              <span id="home-count-notes" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-600 text-white">0</span>
+            </div>
+            <div class="font-extrabold uppercase text-[11px] sm:text-xs text-slate-800 truncate">CATATAN DRAMA</div>
+            <p class="hidden sm:block text-[11px] text-slate-600 mt-0.5 truncate">Ketik, coret & stiker drama</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Persistent Music Host: NEVER moved in the DOM so Spotify playback stays alive -->
+      <div id="persistent-music-host" class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+        <div id="home-music-controls" class="space-y-5">
+          <!-- Currently Playing Section -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-pink-100">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-pink-600">
+                🎧 LAGU YANG DIPUTAR
+              </div>
+              <h3 id="now-playing-title" class="text-lg sm:text-xl font-black text-slate-800 mt-0.5">
+                Belum ada lagu dipilih
+              </h3>
+              <p id="now-playing-source" class="text-xs text-slate-500">
+                Pilih lagu dari daftar tersimpan atau tambahkan link Spotify baru.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <a
+                id="now-playing-external-link"
+                href="https://open.spotify.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="cheerful-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-xs"
+              >
+                Buka di Spotify ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Spotify Embed Player (stays mounted in-place across page navigation) -->
+          <div class="rounded-2xl overflow-hidden border border-pink-200 bg-slate-900 shadow-inner">
+            <iframe
+              id="persistent-spotify-iframe"
+              src="https://open.spotify.com/embed/track/3n3Ppam7vgaVa1iaRUc9Lp?utm_source=generator"
+              width="100%"
+              height="152"
+              frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="eager"
+              class="block w-full"
+            ></iframe>
+          </div>
+
+          <!-- Add New Song to Saved Songs List + Direct Spotify Shortcut -->
+          <form id="add-saved-song-form" onsubmit="handleAddSavedSong(event)" class="rounded-2xl bg-pink-50/75 border border-pink-200/80 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase text-pink-800">
+                ➕ TAMBAH LAGU AWAL / FAVORIT
+              </span>
+              <button
+                type="button"
+                onclick="openSpotifyShortcut('new-song-title', 'new-song-url')"
+                class="cheerful-btn px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-2xs"
+              >
+                <span>🎧</span>
+                <span>Buka Spotify (Salin & Tempel)</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                id="new-song-title"
+                type="text"
+                required
+                placeholder="Judul lagu & penyanyi (misal: Spring Snow - 10CM)"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+              />
+              <input
+                id="new-song-url"
+                type="url"
+                required
+                placeholder="Tempel link Spotify lagu di sini..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+              />
+            </div>
+
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="cheerful-btn px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white text-xs font-extrabold uppercase tracking-wide shadow-xs"
+              >
+                Simpan ke Daftar Lagu
+              </button>
+            </div>
+          </form>
+
+          <!-- Saved Songs List -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-extrabold uppercase text-slate-800">
+                🎵 DAFTAR LAGU TERSIMPAN
+              </h4>
+              <span id="saved-songs-count" class="text-xs font-semibold text-slate-500">0 lagu</span>
+            </div>
+            <div id="saved-songs-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 2: DAFTAR DRAMA
+         - Manage categories, search & filter, add drama with small cast list
+         - Clean drama cards showing poster & title; clicking opens full modal
+         ===================================================================== -->
+    <section id="page-dramas" class="page-view hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black uppercase text-slate-800">
+              🎬 DAFTAR DRAMA
+            </h2>
+            <p class="text-xs text-slate-500">
+              Klik kartu drama untuk melihat poster, foto pemain, OST Spotify & detail lengkap.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="toggleCategoryManager()"
+              class="cheerful-btn px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-extrabold"
+            >
+              🏷️ Kelola Kategori
+            </button>
+            <button
+              type="button"
+              onclick="toggleAddDramaForm()"
+              class="cheerful-btn px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-extrabold shadow-xs"
+            >
+              + Tambah Drama
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="drama-category-pills" class="flex flex-wrap gap-2"></div>
+
+        <!-- Search & Status Filter Bar -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <input
+            id="drama-search-input"
+            type="text"
+            oninput="renderDramaCards()"
+            placeholder="Cari judul drama..."
+            class="sm:col-span-2 px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-pink-400"
+          />
+          <div class="flex gap-2">
+            <select
+              id="drama-status-filter"
+              onchange="renderDramaCards()"
+              class="flex-1 px-3 py-2 rounded-xl border border-pink-200 bg-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-pink-400"
+            >
+              <option value="ALL">Semua Status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Sedang Ditonton">Sedang Ditonton</option>
+              <option value="Rewatch">Rewatch</option>
+              <option value="Watchlist">Watchlist</option>
+            </select>
+            <button
+              type="button"
+              onclick="resetDramaFilters()"
+              class="cheerful-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+            >
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Category Manager -->
+        <div id="category-manager-panel" class="hidden rounded-2xl bg-purple-50/90 border border-purple-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-purple-900">🏷️ TAMBAH & EDIT KATEGORI DRAMA</span>
+            <button type="button" onclick="toggleCategoryManager()" class="text-xs font-bold text-purple-700 hover:underline">Tutup</button>
+          </div>
+          <form onsubmit="handleAddCategory(event)" class="flex flex-wrap gap-2">
+            <input
+              id="new-category-name"
+              type="text"
+              required
+              placeholder="Nama kategori baru (misal: Fantasi, Misteri)..."
+              class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl border border-purple-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-purple-400"
+            />
+            <button
+              type="submit"
+              class="cheerful-btn px-4 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold"
+            >
+              Tambah Kategori
+            </button>
+          </form>
+          <div id="category-list-editor" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Collapsible Add Drama Form -->
+        <div id="add-drama-panel" class="hidden rounded-2xl bg-pink-50/80 border border-pink-200 p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black uppercase text-pink-900">✨ TAMBAH DRAMA BARU</h3>
+            <button type="button" onclick="toggleAddDramaForm()" class="text-xs font-bold text-pink-700 hover:underline">Tutup</button>
+          </div>
+
+          <form id="add-drama-form" onsubmit="handleAddDrama(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Judul Drama *</label>
+                <input
+                  id="new-drama-title"
+                  type="text"
+                  required
+                  placeholder="Contoh: Lovely Runner"
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+                <select
+                  id="new-drama-category"
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                ></select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Status Tonton</label>
+                <select
+                  id="new-drama-status"
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                >
+                  <option value="Selesai">Selesai</option>
+                  <option value="Sedang Ditonton">Sedang Ditonton</option>
+                  <option value="Rewatch">Rewatch</option>
+                  <option value="Watchlist">Watchlist</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Rating Angka (1 - 10)</label>
+                <input
+                  id="new-drama-rating"
+                  type="number"
+                  step="1"
+                  min="1"
+                  max="10"
+                  oninput="updateRatingStarsPreview('new-drama-rating', 'new-drama-rating-stars')"
+                  placeholder="Ketik angka 1 - 10..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                />
+                <div id="new-drama-rating-stars" class="mt-1 text-xs font-bold text-amber-500 min-h-[1.25rem]">☆☆☆☆☆☆☆☆☆☆</div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Emot Perasaan</label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="new-drama-mood-emoji"
+                    type="text"
+                    placeholder="Pilih atau ketik emot..."
+                    class="w-28 px-3 py-2 rounded-xl border border-pink-200 bg-white text-sm font-bold text-center"
+                  />
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" onclick="pickMoodEmoji('new-drama-mood-emoji', '🥰')" class="px-2 py-1 rounded-lg bg-white hover:bg-pink-100 text-sm border border-pink-100">🥰</button>
+                    <button type="button" onclick="pickMoodEmoji('new-drama-mood-emoji', '😭')" class="px-2 py-1 rounded-lg bg-white hover:bg-pink-100 text-sm border border-pink-100">😭</button>
+                    <button type="button" onclick="pickMoodEmoji('new-drama-mood-emoji', '🤩')" class="px-2 py-1 rounded-lg bg-white hover:bg-pink-100 text-sm border border-pink-100">🤩</button>
+                    <button type="button" onclick="pickMoodEmoji('new-drama-mood-emoji', '🥺')" class="px-2 py-1 rounded-lg bg-white hover:bg-pink-100 text-sm border border-pink-100">🥺</button>
+                    <button type="button" onclick="pickMoodEmoji('new-drama-mood-emoji', '😂')" class="px-2 py-1 rounded-lg bg-white hover:bg-pink-100 text-sm border border-pink-100">😂</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Judul OST Drama</label>
+                <input
+                  id="new-drama-ost-title"
+                  type="text"
+                  placeholder="Contoh: Sudden Shower - ECLIPSE"
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <label class="block text-xs font-bold text-slate-700">Link OST Spotify</label>
+                  <button
+                    type="button"
+                    onclick="openSpotifyShortcut('new-drama-ost-title', 'new-drama-ost-url')"
+                    class="px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold"
+                  >
+                    🎧 Spotify
+                  </button>
+                </div>
+                <input
+                  id="new-drama-ost-url"
+                  type="url"
+                  placeholder="Tempel link Spotify OST di sini..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Poster Drama (1 Poster per Judul)</label>
+                <input id="new-drama-poster-file" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:bg-pink-500 file:text-white file:font-bold mb-1.5" />
+                <input id="new-drama-poster-url" type="url" placeholder="Atau tempel URL poster..." class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs" />
+              </div>
+
+              <!-- Multiple Cast Players with Small Photos -->
+              <div class="sm:col-span-2 lg:col-span-2 rounded-2xl bg-purple-50/90 border border-purple-200 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-extrabold uppercase text-purple-900">🌟 PEMAIN / CAST (BEBERAPA PEMAIN + FOTO KECIL)</div>
+                    <p class="text-[11px] text-purple-700">Tambahkan beberapa pemain dengan foto ukuran kecil masing-masing.</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="addNewDramaCastRow(true)"
+                    class="cheerful-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold shadow-2xs"
+                  >
+                    + Tambah Pemain
+                  </button>
+                </div>
+                <div id="new-drama-cast-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              </div>
+
+              <div class="sm:col-span-2 lg:col-span-3">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Kesan / Sinopsis Singkat</label>
+                <textarea
+                  id="new-drama-note"
+                  rows="2"
+                  placeholder="Tulis kesan atau alur cerita drama..."
+                  class="w-full px-3.5 py-2 rounded-xl border border-pink-200 bg-white text-xs sm:text-sm"
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2">
+              <button
+                type="button"
+                onclick="toggleAddDramaForm()"
+                class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                class="cheerful-btn px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-extrabold uppercase shadow-xs"
+              >
+                Simpan Drama
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Drama Cards Grid: Simple Poster + Title Only -->
+      <div id="drama-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 3: SPIN WATCHLIST
+         - Add watchlist items, spin wheel, move winner to Daftar Drama
+         ===================================================================== -->
+    <section id="page-spin" class="page-view hidden space-y-6">
+      <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-6">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black uppercase text-slate-800">
+            🎡 SPIN WATCHLIST
+          </h2>
+          <p class="text-xs text-slate-500">
+            Masukkan judul drama yang ingin ditonton, putar rodanya, lalu pindahkan pemenangnya ke Daftar Drama.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          <!-- Wheel & Result -->
+          <div class="flex flex-col items-center justify-center bg-gradient-to-b from-purple-50/90 to-pink-50/90 rounded-3xl p-5 border border-purple-100 space-y-4">
+            <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+              <!-- Pointer at top -->
+              <div class="absolute -top-2 z-10 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[22px] border-t-rose-600 drop-shadow"></div>
+              <canvas id="spin-wheel-canvas" width="320" height="320" class="w-full h-full rounded-full shadow-lg border-4 border-white"></canvas>
+            </div>
+
+            <button
+              id="spin-wheel-btn"
+              type="button"
+              onclick="spinWatchlistWheel()"
+              class="cheerful-btn px-6 py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-pink-500 to-rose-500 text-white text-sm font-black uppercase tracking-wider shadow-md"
+            >
+              🎯 PUTAR RODA SPIN!
+            </button>
+
+            <div id="spin-winner-box" class="hidden w-full rounded-2xl bg-white border-2 border-pink-300 p-4 text-center space-y-2.5 shadow-xs">
+              <div class="text-[11px] font-extrabold uppercase text-pink-600">🎉 TERPILIH DARI WATCHLIST</div>
+              <div id="spin-winner-title" class="text-lg font-black uppercase text-slate-800"></div>
+              <div id="spin-winner-meta" class="text-xs text-slate-500"></div>
+              <button
+                type="button"
+                onclick="moveWinnerToDramaList()"
+                class="cheerful-btn w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-extrabold uppercase shadow-xs"
+              >
+                ➕ Pindahkan ke Daftar Drama
+              </button>
+            </div>
+          </div>
+
+          <!-- Watchlist Form & List -->
+          <div class="space-y-4">
+            <form onsubmit="handleAddWatchlistItem(event)" class="rounded-2xl bg-white/90 border border-purple-100 p-4 space-y-3">
+              <div class="text-xs font-extrabold uppercase text-purple-800">➕ TAMBAH KE WATCHLIST</div>
+              <input
+                id="watchlist-title-input"
+                type="text"
+                required
+                placeholder="Judul drama..."
+                class="w-full px-3.5 py-2 rounded-xl border border-purple-200 text-xs sm:text-sm"
+              />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <select
+                  id="watchlist-category-select"
+                  class="w-full px-3 py-2 rounded-xl border border-purple-200 text-xs"
+                ></select>
+                <input
+                  id="watchlist-ost-input"
+                  type="text"
+                  placeholder="OST / catatan singkat (opsional)"
+                  class="w-full px-3 py-2 rounded-xl border border-purple-200 text-xs"
+                />
+              </div>
+              <button
+                type="submit"
+                class="cheerful-btn w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-extrabold uppercase"
+              >
+                Tambahkan ke Roda
+              </button>
+            </form>
+
+            <div class="rounded-2xl bg-white/90 border border-pink-100 p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase text-slate-700">📋 ISI WATCHLIST</span>
+                <span id="watchlist-count-label" class="text-xs font-bold text-purple-600">0 judul</span>
+              </div>
+              <div id="watchlist-items-container" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PAGE 4: CATATAN DRAMA (UNIFIED PER-DRAMA SHEET)
+         - Drama boxes view -> opens a single unified page per drama:
+           typed text, freehand drawing/doodles, custom/emoji/image stickers
+           with flexible drag-and-drop, long-press to delete sticker, and Undo!
+         ===================================================================== -->
+    <section id="page-notes" class="page-view hidden space-y-5">
+      <!-- View A: Drama Note Boxes Grid -->
+      <div id="notes-grid-view" class="glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-black uppercase text-slate-800">
+            📝 CATATAN DRAMA
+          </h2>
+          <p class="text-xs text-slate-500">
+            Pilih satu kotak drama untuk membuka lembar catatan utuh: ketik cerita, coret-coret, dan pasang stiker bebas.
+          </p>
+        </div>
+        <div id="notes-drama-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      </div>
+
+      <!-- View B: Single Unified Note Sheet for Selected Drama -->
+      <div id="note-sheet-view" class="hidden space-y-4">
+        <div class="glass-card rounded-3xl p-4 sm:p-5 space-y-4">
+          <!-- Top Bar: Back, Drama Title, OST Spotify Shortcut & Undo -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-pink-100">
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                onclick="closeNoteSheet()"
+                class="cheerful-btn px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold"
+              >
+                ← Semua Catatan
+              </button>
+              <div>
+                <h3 id="active-note-drama-title" class="text-lg sm:text-xl font-black uppercase text-slate-800"></h3>
+                <p id="active-note-ost-info" class="text-xs text-slate-500"></p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="openNoteDramaSpotify()"
+                class="cheerful-btn px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold"
+              >
+                🎧 OST Spotify
+              </button>
+              <button
+                id="note-undo-btn"
+                type="button"
+                onclick="undoNoteAction()"
+                disabled
+                class="cheerful-btn px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-extrabold"
+              >
+                ↩️ Undo
+              </button>
+              <button
+                type="button"
+                onclick="clearCurrentNoteDrawing()"
+                class="cheerful-btn px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold"
+              >
+                Hapus Coretan
+              </button>
+            </div>
+          </div>
+
+          <!-- Toolbar: Mode (Ketik / Coret), Theme, Pen Color/Width, Stickers & Custom Sticker -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+            <!-- Mode & Theme -->
+            <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                <button
+                  id="mode-btn-text"
+                  type="button"
+                  onclick="setNoteInteractionMode('text')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-pink-600 shadow-2xs"
+                >
+                  ⌨️ Mode Ketik
+                </button>
+                <button
+                  id="mode-btn-draw"
+                  type="button"
+                  onclick="setNoteInteractionMode('draw')"
+                  class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600"
+                >
+                  ✏️ Mode Coret
+                </button>
+              </div>
+
+              <select
+                id="note-theme-select"
+                onchange="changeNoteTheme(this.value)"
+                class="px-3 py-2 rounded-xl border border-pink-200 bg-white text-xs font-bold text-slate-700"
+              >
+                <option value="pastel-pink">🌸 Pastel Pink</option>
+                <option value="lavender-grid">💜 Lavender Grid</option>
+                <option value="mint-lines">🌿 Mint Lines</option>
+                <option value="warm-cream">☀️ Warm Cream</option>
+                <option value="sky-breeze">☁️ Sky Breeze</option>
+              </select>
+            </div>
+
+            <!-- Pen Controls (shown/active for drawing) -->
+            <div class="lg:col-span-7 flex flex-wrap items-center justify-start lg:justify-end gap-2">
+              <span class="text-[11px] font-bold text-slate-500">Warna Coret:</span>
+              <input id="note-pen-color" type="color" value="#ec4899" onchange="recordNoteUndoSnapshot()" class="w-8 h-8 rounded-lg border cursor-pointer" />
+              <select id="note-pen-size" class="px-2.5 py-1.5 rounded-xl border border-pink-200 bg-white text-xs font-bold">
+                <option value="2">Tipis</option>
+                <option value="4" selected>Sedang</option>
+                <option value="8">Tebal</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Stickers Bar: Quick Emoji Stickers + Custom Text/Image Sticker Creator -->
+          <div class="rounded-2xl bg-pink-50/75 border border-pink-200/80 p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase text-pink-900">
+                ✨ STIKER (KLIK UNTUK PASANG POLOS • GESER BEBAS • TAHAN UNTUK HAPUS)
+              </span>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="addEmojiSticker('🌸')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 text-base shadow-2xs">🌸</button>
+                <button type="button" onclick="addEmojiSticker('💖')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 text-base shadow-2xs">💖</button>
+                <button type="button" onclick="addEmojiSticker('✨')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 text-base shadow-2xs">✨</button>
+                <button type="button" onclick="addEmojiSticker('🍿')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 text-base shadow-2xs">🍿</button>
+                <button type="button" onclick="addEmojiSticker('🥺')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 text-base shadow-2xs">🥺</button>
+                <button type="button" onclick="addEmojiSticker('🎀')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-pink-100 text-base shadow-2xs">🎀</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="custom-sticker-text"
+                type="text"
+                placeholder="Buat stiker tulisan sendiri (misal: BEST SCENE!)..."
+                class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl border border-pink-200 bg-white text-xs"
+              />
+              <button
+                type="button"
+                onclick="addCustomTextSticker()"
+                class="cheerful-btn px-3 py-1.5 rounded-xl bg-pink-500 text-white text-xs font-bold"
+              >
+                + Stiker Teks
+              </button>
+              <label class="cheerful-btn cursor-pointer px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold">
+                + Stiker Gambar
+                <input type="file" accept="image/*" onchange="addCustomImageSticker(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Voice Note (VN) Recorder & List on Note Sheet -->
+          <div class="rounded-2xl bg-sky-50/85 border border-sky-200 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold uppercase text-sky-900">🎙️ VOICE NOTE (VN) CATATAN DRAMA</div>
+                <p id="vn-recorder-status" class="text-[11px] text-sky-700">Rekam suara kesan atau kutipan drama langsung di lembar catatan.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="vn-record-btn"
+                  type="button"
+                  onclick="toggleNoteVoiceRecording()"
+                  class="cheerful-btn px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-2xs"
+                >
+                  <span>●</span>
+                  <span>Rekam VN</span>
+                </button>
+                <label class="cheerful-btn cursor-pointer px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold">
+                  + File Audio
+                  <input type="file" accept="audio/*" onchange="handleUploadNoteVoiceFile(event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+            <div id="note-voice-notes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <!-- Single Unified Note Canvas: Typed Text + Freehand Drawing + Frameless Stickers -->
+          <div
+            id="unified-note-surface"
+            class="relative w-full min-h-[540px] sm:min-h-[620px] rounded-3xl border-2 border-pink-200 overflow-hidden shadow-inner note-theme-pastel-pink"
+          >
+            <!-- Layer 1: Freehand Drawing Canvas -->
+            <canvas
+              id="note-drawing-canvas"
+              class="absolute inset-0 w-full h-full z-10 pointer-events-none"
+            ></canvas>
+
+            <!-- Layer 2: Typed Note Text & Quote -->
+            <div class="relative z-20 p-5 sm:p-7 space-y-4">
+              <input
+                id="note-quote-input"
+                type="text"
+                onfocus="snapshotTextBeforeEdit()"
+                oninput="handleNoteQuoteInput(this.value)"
+                placeholder="💬 Tulis kutipan favorit dari drama ini..."
+                class="w-full px-4 py-2.5 rounded-2xl bg-white/75 backdrop-blur-2xs border border-pink-200/80 text-sm font-bold italic text-pink-800 placeholder:text-pink-400 focus:outline-none focus:bg-white"
+              />
+
+              <textarea
+                id="note-body-textarea"
+                onfocus="snapshotTextBeforeEdit()"
+                oninput="handleNoteBodyInput(this.value)"
+                placeholder="Mulai ketik catatan drama kamu di sini... bebas bercerita soal episode, tokoh, perasaan, atau teori seru!"
+                class="w-full min-h-[420px] bg-transparent resize-none text-sm sm:text-base leading-8 font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+              ></textarea>
+            </div>
+
+            <!-- Layer 3: Frameless Stickers Overlay -->
+            <div
+              id="note-stickers-layer"
+              class="absolute inset-0 z-30 pointer-events-none"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       BOTTOM FIXED 4-PAGE QUICK NAVIGATION BAR
+       ======================================================================= -->
+  <nav
+    aria-label="Navigasi Cepat 4 Halaman"
+    class="fixed bottom-0 inset-x-0 z-40 backdrop-blur-lg bg-white/92 border-t border-pink-200 shadow-lg"
+  >
+    <div class="max-w-3xl mx-auto px-2 py-1.5 grid grid-cols-4 gap-1">
+      <button
+        id="nav-btn-home"
+        type="button"
+        onclick="navigateTo('home')"
+        class="nav-page-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-xs font-extrabold transition bg-pink-500 text-white shadow-xs"
+      >
+        <span class="text-base leading-none mb-0.5">🏠</span>
+        <span class="text-[10px] sm:text-xs truncate">Pembuka</span>
+      </button>
+
+      <button
+        id="nav-btn-dramas"
+        type="button"
+        onclick="navigateTo('dramas')"
+        class="nav-page-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-xs font-extrabold transition text-slate-600 hover:bg-pink-50"
+      >
+        <span class="text-base leading-none mb-0.5">🎬</span>
+        <span class="text-[10px] sm:text-xs truncate">Drama</span>
+      </button>
+
+      <button
+        id="nav-btn-spin"
+        type="button"
+        onclick="navigateTo('spin')"
+        class="nav-page-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-xs font-extrabold transition text-slate-600 hover:bg-purple-50"
+      >
+        <span class="text-base leading-none mb-0.5">🎡</span>
+        <span class="text-[10px] sm:text-xs truncate">Spin</span>
+      </button>
+
+      <button
+        id="nav-btn-notes"
+        type="button"
+        onclick="navigateTo('notes')"
+        class="nav-page-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-xs font-extrabold transition text-slate-600 hover:bg-sky-50"
+      >
+        <span class="text-base leading-none mb-0.5">📝</span>
+        <span class="text-[10px] sm:text-xs truncate">Catatan</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =======================================================================
+       DRAMA DETAIL & EDIT MODAL
+       ======================================================================= -->
+  <div
+    id="drama-detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div class="glass-card bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-6 space-y-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 border-b border-pink-100 pb-3">
+        <div>
+          <span id="modal-drama-category-badge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-pink-100 text-pink-700 mb-1"></span>
+          <h3 id="modal-drama-title" class="text-xl sm:text-2xl font-black uppercase text-slate-800"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDramaModal()"
+          class="w-9 h-9 rounded-full bg-slate-100 hover:bg-rose-100 hover:text-rose-600 font-bold text-slate-600 flex items-center justify-center shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Poster & Main Cast Preview -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="space-y-2 bg-pink-50/70 p-3 rounded-2xl border border-pink-100">
+          <div class="text-xs font-bold text-pink-800">Poster Drama</div>
+          <img id="edit-drama-poster-preview" src="" alt="Poster Drama" class="w-full h-48 object-cover rounded-xl bg-white border" />
+          <input type="file" accept="image/*" onchange="handleEditMediaUpload(event, 'poster')" class="block w-full text-[11px] file:mr-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:bg-pink-500 file:text-white file:font-bold" />
+          <input id="edit-drama-poster-url" type="url" placeholder="Atau URL poster..." oninput="updatePreviewFromUrl('poster')" class="w-full px-3 py-1.5 rounded-xl border text-xs bg-white" />
+        </div>
+      <!-- Poster & Small Multi-Cast Section -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+        <div class="sm:col-span-5 space-y-2 bg-pink-50/70 p-3 rounded-2xl border border-pink-100">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-pink-800">Poster Drama</span>
+            <label class="cheerful-btn cursor-pointer px-2.5 py-1 rounded-lg bg-pink-500 hover:bg-pink-600 text-white text-[10px] font-bold">
+              + Tambah Gambar
+              <input type="file" accept="image/*" onchange="handleEditMediaUpload(event, 'poster')" class="hidden" />
+            </label>
+          </div>
+          <img id="edit-drama-poster-preview" src="" alt="Poster Drama" class="w-full h-44 object-cover rounded-xl bg-white border" />
+          <input id="edit-drama-poster-url" type="url" placeholder="Atau tempel URL poster..." oninput="updatePreviewFromUrl('poster')" class="w-full px-3 py-1.5 rounded-xl border text-xs bg-white" />
+        </div>
+
+        <div class="sm:col-span-7 rounded-2xl bg-purple-50/85 border border-purple-200 p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold uppercase text-purple-900">🌟 PEMAIN / CAST (FOTO KECIL PER PEMAIN)</div>
+              <p class="text-[11px] text-purple-700">Tambah beberapa pemain beserta foto kecil masing-masing.</p>
+            </div>
+            <button
+              type="button"
+              onclick="addModalCastMember()"
+              class="cheerful-btn px-3 py-1.5 rounded-xl bg-purple-600 text-white text-xs font-bold shadow-2xs"
+            >
+              + Tambah Pemain
+            </button>
+          </div>
+          <div id="edit-drama-cast-members-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Drama Metadata & OST Form -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+          <select id="edit-drama-category" class="w-full px-3 py-2 rounded-xl border text-xs bg-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+          <select id="edit-drama-status" class="w-full px-3 py-2 rounded-xl border text-xs bg-white">
+            <option value="Selesai">Selesai</option>
+            <option value="Sedang Ditonton">Sedang Ditonton</option>
+            <option value="Rewatch">Rewatch</option>
+            <option value="Watchlist">Watchlist</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Rating Angka (1 - 10)</label>
+          <input
+            id="edit-drama-rating"
+            type="number"
+            step="1"
+            min="1"
+            max="10"
+            oninput="updateRatingStarsPreview('edit-drama-rating', 'edit-drama-rating-stars')"
+            placeholder="1 - 10"
+            class="w-full px-3 py-2 rounded-xl border text-xs bg-white"
+          />
+          <div id="edit-drama-rating-stars" class="mt-1 text-xs font-bold text-amber-500 min-h-[1.25rem]">☆☆☆☆☆☆☆☆☆☆</div>
+        </div>
+      </div>
+
+      <!-- Feeling / Mood Emot Section -->
+      <div class="rounded-2xl bg-amber-50/75 border border-amber-200 p-3.5 space-y-2">
+        <label class="block text-xs font-extrabold uppercase text-amber-900">💭 EMOT DESKRIPSI PERASAAN</label>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            id="edit-drama-mood-emoji"
+            type="text"
+            placeholder="Emot perasaan..."
+            class="w-28 px-3 py-1.5 rounded-xl border border-amber-200 bg-white text-sm font-bold text-center"
+          />
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="pickMoodEmoji('edit-drama-mood-emoji', '🥰')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-sm border border-amber-200">🥰</button>
+            <button type="button" onclick="pickMoodEmoji('edit-drama-mood-emoji', '😭')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-sm border border-amber-200">😭</button>
+            <button type="button" onclick="pickMoodEmoji('edit-drama-mood-emoji', '🤩')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-sm border border-amber-200">🤩</button>
+            <button type="button" onclick="pickMoodEmoji('edit-drama-mood-emoji', '🥺')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-sm border border-amber-200">🥺</button>
+            <button type="button" onclick="pickMoodEmoji('edit-drama-mood-emoji', '😂')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-sm border border-amber-200">😂</button>
+            <button type="button" onclick="pickMoodEmoji('edit-drama-mood-emoji', '💔')" class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 text-sm border border-amber-200">💔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extra Cast / BTS Gallery -->
+      <div class="rounded-2xl bg-sky-50/80 border border-sky-200 p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-extrabold uppercase text-sky-900">📸 GALERI FOTO PEMAIN & BTS TAMBAHAN</div>
+            <p class="text-[11px] text-sky-700">Simpan foto momen *behind-the-scenes* atau *couple* tambahan.</p>
+          </div>
+          <label class="cheerful-btn cursor-pointer px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold">
+            + Tambah Foto
+            <input type="file" accept="image/*" multiple onchange="handleAddExtraCastPhotos(event)" class="hidden" />
+          </label>
+        </div>
+        <div id="edit-drama-extra-cast-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+      </div>
+
+      <!-- Visual OST Track Card (Matching Opening Page Track Style) -->
+      <div class="rounded-2xl bg-gradient-to-r from-pink-50 via-purple-50 to-sky-50 border border-pink-200 p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase text-pink-700">🎵 LAGU OST DRAMA</span>
+          <button
+            type="button"
+            onclick="playModalDramaOst()"
+            class="cheerful-btn px-3 py-1 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-extrabold"
+          >
+            ▶ Putar OST
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 bg-white/90 rounded-2xl p-2.5 border border-pink-100 shadow-2xs">
+          <img
+            id="modal-ost-cover-preview"
+            src=""
+            alt="Cover OST"
+            class="w-14 h-14 rounded-xl object-cover border border-pink-200 shrink-0 bg-pink-50"
+          />
+          <div class="min-w-0 flex-1">
+            <div id="modal-ost-card-title" class="text-xs sm:text-sm font-black text-slate-800 truncate">
+              Belum ada lagu OST
+            </div>
+            <div id="modal-ost-card-link" class="text-[11px] text-slate-500 truncate">
+              Tambahkan judul atau link Spotify OST di bawah
+            </div>
+          </div>
+          <label class="cheerful-btn cursor-pointer px-2.5 py-1.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-800 text-[11px] font-bold shrink-0">
+            Gambar OST
+            <input type="file" accept="image/*" onchange="handleEditMediaUpload(event, 'ostCover')" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Judul OST</label>
+          <input id="edit-drama-ost-title" type="text" oninput="syncModalOstCardPreview()" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+        </div>
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="block text-xs font-bold text-slate-700">Link OST Spotify</label>
+            <button
+              type="button"
+              onclick="openSpotifyShortcut('edit-drama-ost-title', 'edit-drama-ost-url')"
+              class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-bold"
+            >
+              🎧 Spotify
+            </button>
+          </div>
+          <input id="edit-drama-ost-url" type="url" oninput="syncModalOstCardPreview()" class="w-full px-3 py-2 rounded-xl border text-xs bg-white" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Kesan / Catatan Drama</label>
+        <textarea id="edit-drama-note" rows="3" class="w-full px-3.5 py-2 rounded-xl border text-xs sm:text-sm bg-white"></textarea>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-pink-100">
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onclick="playModalDramaOst()"
+            class="cheerful-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold"
+          >
+            ▶ Putar OST
+          </button>
+          <button
+            type="button"
+            onclick="openNoteSheetFromModal()"
+            class="cheerful-btn px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-extrabold"
+          >
+            📝 Buka Lembar Catatan
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button
+            id="delete-drama-modal-btn"
+            type="button"
+            onclick="confirmDeleteDramaFromModal()"
+            class="cheerful-btn px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold"
+          >
+            Hapus Drama
+          </button>
+          <button
+            type="button"
+            onclick="saveDramaModalChanges()"
+            class="cheerful-btn px-5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-extrabold uppercase shadow-xs"
+          >
+            Simpan Perubahan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       LONG-PRESS STICKER DELETE POPOVER MODAL (NO BROWSER CONFIRM())
+       ======================================================================= -->
+  <div
+    id="sticker-delete-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 backdrop-blur-2xs p-4"
+  >
+    <div class="bg-white rounded-3xl max-w-xs w-full p-5 text-center space-y-4 shadow-xl border border-pink-100">
+      <div class="text-2xl">🗑️</div>
+      <div class="space-y-1">
+        <h4 class="text-sm font-black uppercase text-slate-800">Hapus Stiker Ini?</h4>
+        <p class="text-xs text-slate-500">Stiker akan dihapus dari lembar catatan drama.</p>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <button
+          type="button"
+          onclick="cancelStickerDelete()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          onclick="confirmStickerDelete()"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold"
+        >
+          Hapus
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       TOAST NOTIFICATION BANNER
+       ======================================================================= -->
+  <div
+    id="toast-banner"
+    class="fixed top-20 right-4 z-50 hidden max-w-xs rounded-2xl bg-slate-900/92 text-white px-4 py-3 text-xs font-bold shadow-xl border border-white/15"
+  ></div>
+
+  <!-- =======================================================================
+       APPLICATION LOGIC (STATE, SPOTIFY PERSISTENCE, DRAMAS, SPIN & NOTES)
+       ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'zidnas_drama_diary_v2_state';
+    const DEFAULT_SPOTIFY_URL = 'https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp';
+
+    let appState = null;
+    let activePage = 'home';
+    let selectedDramaCategory = 'ALL';
+    let activeModalDramaId = null;
+
+    let currentModalCastMembers = [];
+    let currentModalExtraCast = [];
+    let newDramaCastDrafts = [];
+
+    let lastSpinWinner = null;
+    let wheelCurrentAngle = 0;
+    let isWheelSpinning = false;
+
+    function formatRatingStars(rawRating) {
+      const num = parseInt(rawRating, 10);
+      if (!Number.isFinite(num) || num < 1) {
+        return { stars: '☆☆☆☆☆☆☆☆☆☆', label: '' };
+      }
+      const clamped = Math.max(1, Math.min(10, num));
+      return {
+        stars: '★'.repeat(clamped) + '☆'.repeat(10 - clamped),
+        label: `${clamped}/10`
+      };
+    }
+
+    function updateRatingStarsPreview(inputId, previewId) {
+      const input = document.getElementById(inputId);
+      const preview = document.getElementById(previewId);
+      if (!input || !preview) return;
+      let val = parseInt(input.value, 10);
+      if (input.value !== '' && Number.isFinite(val)) {
+        if (val > 10) {
+          val = 10;
+          input.value = '10';
+        } else if (val < 1) {
+          val = 1;
+          input.value = '1';
+        }
+      }
+      const { stars, label } = formatRatingStars(input.value);
+      preview.textContent = label ? `${stars} (${label})` : stars;
+    }
+
+    function pickMoodEmoji(inputId, emoji) {
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.value = emoji;
+        el.focus();
+      }
+    }
+
+    // Unified per-drama note state
+    let activeNoteDramaId = null;
+    let noteInteractionMode = 'text'; // 'text' | 'draw'
+    let noteUndoStack = [];
+    let pendingTextSnapshot = null;
+    let isDrawingStroke = false;
+    let lastDrawPoint = null;
+    let pendingDeleteStickerId = null;
+
+    // Voice Note (VN) recorder state
+    let mediaRecorderInstance = null;
+    let recordedAudioChunks = [];
+    let isRecordingVoiceNote = false;
+    let voiceRecordStartTime = 0;
+
+    function makePlaceholderSvg(label, colorA = '#ec4899', colorB = '#8b5cf6') {
+      const cleanLabel = String(label || 'DRAMA')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .slice(0, 26);
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="520" viewBox="0 0 400 520">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${colorA}" />
+              <stop offset="100%" stop-color="${colorB}" />
+            </linearGradient>
+          </defs>
+          <rect width="400" height="520" rx="24" fill="url(#g)" />
+          <circle cx="330" cy="85" r="55" fill="rgba(255,255,255,0.16)" />
+          <circle cx="75" cy="435" r="70" fill="rgba(255,255,255,0.12)" />
+          <text x="200" y="250" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="22">${cleanLabel}</text>
+          <text x="200" y="285" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="sans-serif" font-weight="600" font-size="13">ZIDNA'S DRAMA DIARY</text>
+        </svg>
+      `.trim();
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    // Default initial state
+    function createDefaultState() {
+      return {
+        categories: ['Romantis', 'Slice of Life', 'Komedi', 'Fantasi', 'Misteri'],
+        currentTrack: {
+          title: 'Spring Snow - 10CM',
+          url: 'https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp',
+          sourceLabel: 'Lagu Tersimpan'
+        },
+        savedSongs: [
+          {
+            id: 'song-1',
+            title: 'Spring Snow - 10CM',
+            url: 'https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp'
+          },
+          {
+            id: 'song-2',
+            title: 'Sudden Shower - ECLIPSE',
+            url: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT'
+          }
+        ],
+        dramas: [
+          {
+            id: 'dr-1',
+            title: 'LOVELY RUNNER',
+            category: 'Romantis',
+            status: 'Selesai',
+            rating: '10',
+            moodEmoji: '🥰',
+            ostTitle: 'Sudden Shower - ECLIPSE',
+            ostUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
+            note: 'Kisah lintas waktu yang manis, bikin baper sekaligus hangat.',
+            poster: makePlaceholderSvg('LOVELY RUNNER', '#ec4899', '#8b5cf6'),
+            cast: makePlaceholderSvg('RYU SUN JAE & IM SOL', '#f472b6', '#ec4899'),
+            castMembers: []
+          },
+          {
+            id: 'dr-2',
+            title: 'TWINKLING WATERMELON',
+            category: 'Slice of Life',
+            status: 'Sedang Ditonton',
+            rating: '9',
+            moodEmoji: '🤩',
+            ostTitle: 'Higher - LUCY',
+            ostUrl: 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT',
+            note: 'Penuh kehangatan keluarga, persahabatan, dan musik.',
+            poster: makePlaceholderSvg('TWINKLING WATERMELON', '#10b981', '#06b6d4'),
+            cast: makePlaceholderSvg('BAND WATERMELON', '#34d399', '#14b8a6'),
+            castMembers: []
+          },
+          {
+            id: 'dr-3',
+            title: 'BUSINESS PROPOSAL',
+            category: 'Komedi',
+            status: 'Rewatch',
+            rating: '9',
+            moodEmoji: '😂',
+            ostTitle: 'Love, Maybe - MeloMance',
+            ostUrl: 'https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3',
+            note: 'Hiburan ringan yang selalu seru buat ditonton ulang.',
+            poster: makePlaceholderSvg('BUSINESS PROPOSAL', '#fb7185', '#f59e0b'),
+            cast: makePlaceholderSvg('SHIN HARI & KANG TAE MOO', '#fda4af', '#fb923c'),
+            castMembers: []
+          }
+        ],
+        watchlist: [
+          { id: 'wl-1', title: 'WHEN LIFE GIVES YOU TANGERINES', category: 'Slice of Life', ost: 'OST Favorit' },
+          { id: 'wl-2', title: 'ALCHEMY OF SOULS', category: 'Fantasi', ost: 'OST Epik' },
+          { id: 'wl-3', title: 'HOSPITAL PLAYLIST', category: 'Slice of Life', ost: 'Band 99z' },
+          { id: 'wl-4', title: 'GOBLIN', category: 'Fantasi', ost: 'Stay With Me' }
+        ],
+        // Unified per-drama notes: quote, text, theme, drawingDataUrl, stickers[]
+        dramaNotes: {}
+      };
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          appState = createDefaultState();
+        } else {
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          appState = {
+            ...def,
+            ...parsed,
+            categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : def.categories,
+            savedSongs: Array.isArray(parsed.savedSongs) ? parsed.savedSongs : def.savedSongs,
+            dramas: Array.isArray(parsed.dramas) ? parsed.dramas : def.dramas,
+            watchlist: Array.isArray(parsed.watchlist) ? parsed.watchlist : def.watchlist,
+            dramaNotes: parsed.dramaNotes && typeof parsed.dramaNotes === 'object' ? parsed.dramaNotes : {}
+          };
+        }
+      } catch (err) {
+        console.error('Gagal memuat state:', err);
+        appState = createDefaultState();
+      }
+
+      appState.dramas.forEach((d) => ensureDramaNoteExists(d.id));
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const badge = document.getElementById('storage-status-badge');
+        if (badge) {
+          badge.textContent = '● Tersimpan Otomatis';
+          badge.className = 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        }
+      } catch (err) {
+        console.error('Gagal menyimpan ke localStorage:', err);
+        showToast('Penyimpanan penuh (misal banyak foto besar). Gunakan Backup 💾 secara berkala.');
+      }
+    }
+
+    function ensureDramaNoteExists(dramaId) {
+      if (!appState.dramaNotes[dramaId]) {
+        appState.dramaNotes[dramaId] = {
+          quote: '',
+          text: '',
+          theme: 'pastel-pink',
+          drawingDataUrl: '',
+          stickers: [],
+          voiceNotes: []
+        };
+      } else if (!Array.isArray(appState.dramaNotes[dramaId].voiceNotes)) {
+        appState.dramaNotes[dramaId].voiceNotes = [];
+      }
+      return appState.dramaNotes[dramaId];
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(el._hideTimer);
+      el._hideTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // NAVIGATION BETWEEN 4 PAGES (WITH PERSISTENT SPOTIFY PLAYER)
+    // =========================================================================
+    function navigateTo(pageName) {
+      activePage = pageName;
+      const pages = ['home', 'dramas', 'spin', 'notes'];
+      pages.forEach((p) => {
+        const section = document.getElementById(`page-${p}`);
+        if (section) {
+          section.classList.toggle('hidden', p !== pageName);
+        }
+        const navBtn = document.getElementById(`nav-btn-${p}`);
+        if (navBtn) {
+          if (p === pageName) {
+            navBtn.className = 'nav-page-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-xs font-extrabold transition bg-pink-500 text-white shadow-xs';
+          } else {
+            navBtn.className = 'nav-page-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl text-xs font-extrabold transition text-slate-600 hover:bg-pink-50';
+          }
+        }
+      });
+
+      // Keep #persistent-spotify-iframe mounted in-place; only hide home controls when away
+      const homeControls = document.getElementById('home-music-controls');
+      if (homeControls) {
+        homeControls.classList.toggle('hidden', pageName !== 'home');
+      }
+
+      if (pageName === 'home') {
+        updateHomeCounts();
+        renderSavedSongs();
+      } else if (pageName === 'dramas') {
+        populateCategorySelects();
+        renderCategoryPills();
+        renderDramaCards();
+      } else if (pageName === 'spin') {
+        populateCategorySelects();
+        renderWatchlistItems();
+        drawSpinWheel();
+      } else if (pageName === 'notes') {
+        renderNotesDramaGrid();
+        if (activeNoteDramaId) {
+          resizeNoteCanvasToSurface(false);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHomeCounts() {
+      const dEl = document.getElementById('home-count-dramas');
+      const sEl = document.getElementById('home-count-spin');
+      const nEl = document.getElementById('home-count-notes');
+      if (dEl) dEl.textContent = String(appState.dramas.length);
+      if (sEl) sEl.textContent = String(appState.watchlist.length);
+      if (nEl) nEl.textContent = String(appState.dramas.length);
+    }
+
+    // =========================================================================
+    // SPOTIFY PLAYER & SHORTCUTS
+    // =========================================================================
+    function convertToSpotifyEmbedUrl(rawUrl) {
+      const clean = String(rawUrl || '').trim();
+      if (!clean) return `${DEFAULT_SPOTIFY_URL}?utm_source=generator`;
+
+      try {
+        const u = new URL(clean);
+        if (u.hostname.includes('open.spotify.com')) {
+          if (u.pathname.startsWith('/embed/')) {
+            return u.toString();
+          }
+          const parts = u.pathname.split('/').filter(Boolean);
+          // e.g. /track/<id> or /intl-id/track/<id>
+          const typeIdx = parts.findIndex((seg) => ['track', 'playlist', 'album', 'episode', 'show'].includes(seg));
+          if (typeIdx !== -1 && parts[typeIdx + 1]) {
+            const mediaType = parts[typeIdx];
+            const mediaId = parts[typeIdx + 1];
+            return `https://open.spotify.com/embed/${mediaType}/${mediaId}?utm_source=generator`;
+          }
+        }
+      } catch (_) {
+        // Fallback if URL is not standard
+      }
+      return `${DEFAULT_SPOTIFY_URL}?utm_source=generator`;
+    }
+
+    function playSpotifyTrack(title, url, sourceLabel = 'Lagu Tersimpan') {
+      const finalTitle = title && title.trim() ? title.trim() : 'Lagu Pilihan';
+      const finalUrl = url && url.trim() ? url.trim() : DEFAULT_SPOTIFY_URL;
+
+      appState.currentTrack = {
+        title: finalTitle,
+        url: finalUrl,
+        sourceLabel
+      };
+      saveAppState();
+      syncNowPlayingUI(true);
+      showToast(`Memutar: ${finalTitle}`);
+    }
+
+    function syncNowPlayingUI(updateIframeSrc = false) {
+      const track = appState.currentTrack || {
+        title: 'Spring Snow - 10CM',
+        url: DEFAULT_SPOTIFY_URL,
+        sourceLabel: 'Lagu Tersimpan'
+      };
+
+      const titleEl = document.getElementById('now-playing-title');
+      const sourceEl = document.getElementById('now-playing-source');
+      const extLink = document.getElementById('now-playing-external-link');
+      const iframe = document.getElementById('persistent-spotify-iframe');
+
+      if (titleEl) titleEl.textContent = track.title;
+      if (sourceEl) sourceEl.textContent = `Sumber: ${track.sourceLabel}`;
+      if (extLink) extLink.href = track.url || 'https://open.spotify.com';
+
+      if (iframe && updateIframeSrc) {
+        const targetEmbed = convertToSpotifyEmbedUrl(track.url);
+        if (iframe.src !== targetEmbed) {
+          iframe.src = targetEmbed;
+        }
+      }
+    }
+
+    function openSpotifyShortcut(titleInputId, urlInputId) {
+      const titleVal = document.getElementById(titleInputId)?.value?.trim() || '';
+      const urlInput = document.getElementById(urlInputId);
+      if (urlInput) urlInput.focus();
+
+      const spotifyUrl = titleVal
+        ? `https://open.spotify.com/search/${encodeURIComponent(titleVal)}`
+        : 'https://open.spotify.com';
+
+      window.open(spotifyUrl, '_blank', 'noopener,noreferrer');
+      showToast('Spotify dibuka! Salin link lagunya lalu tempel ke kolom.');
+    }
+
+    function handleAddSavedSong(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('new-song-title');
+      const urlInput = document.getElementById('new-song-url');
+      const title = titleInput.value.trim();
+      const url = urlInput.value.trim();
+      if (!title || !url) return;
+
+      const song = {
+        id: `song-${Date.now()}`,
+        title,
+        url
+      };
+      appState.savedSongs.unshift(song);
+      appState.currentTrack = {
+        title,
+        url,
+        sourceLabel: 'Daftar Lagu Tersimpan'
+      };
+      saveAppState();
+
+      titleInput.value = '';
+      urlInput.value = '';
+      renderSavedSongs();
+      syncNowPlayingUI(true);
+      showToast('Lagu ditambahkan dan diputar!');
+    }
+
+    function deleteSavedSong(songId) {
+      appState.savedSongs = appState.savedSongs.filter((s) => s.id !== songId);
+      saveAppState();
+      renderSavedSongs();
+      showToast('Lagu dihapus dari daftar.');
+    }
+
+    function renderSavedSongs() {
+      const container = document.getElementById('saved-songs-list');
+      const countLabel = document.getElementById('saved-songs-count');
+      if (!container) return;
+
+      if (countLabel) countLabel.textContent = `${appState.savedSongs.length} lagu`;
+
+      if (!appState.savedSongs.length) {
+        container.innerHTML = `<div class="col-span-full text-xs text-slate-500 py-3">Belum ada lagu tersimpan. Tambahkan lagu pertamamu di atas!</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.savedSongs
+        .map((song) => {
+          const isPlaying = appState.currentTrack && appState.currentTrack.url === song.url && appState.currentTrack.title === song.title;
+          return `
+            <div class="flex items-center justify-between gap-2 p-3 rounded-2xl border ${isPlaying ? 'bg-pink-50 border-pink-300' : 'bg-white/90 border-pink-100'}">
+              <button
+                type="button"
+                onclick="playSpotifyTrack('${escapeAttr(song.title)}', '${escapeAttr(song.url)}', 'Daftar Lagu Tersimpan')"
+                class="min-w-0 flex-1 text-left flex items-center gap-2.5 group"
+              >
+                <span class="w-8 h-8 rounded-xl ${isPlaying ? 'bg-pink-500 text-white' : 'bg-pink-100 text-pink-600 group-hover:bg-pink-500 group-hover:text-white'} flex items-center justify-center text-xs font-black shrink-0 transition">
+                  ${isPlaying ? '♫' : '▶'}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${escapeAttr(song.title)}</div>
+                  <div class="text-[11px] text-slate-400 truncate">${escapeAttr(song.url)}</div>
+                </div>
+              </button>
+              <button
+                type="button"
+                onclick="deleteSavedSong('${song.id}')"
+                title="Hapus lagu"
+                class="w-7 h-7 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-xs font-bold flex items-center justify-center shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // CATEGORIES, DRAMAS & SMALL CAST LIST PER DRAMA
+    // =========================================================================
+    function populateCategorySelects() {
+      const selects = [
+        document.getElementById('new-drama-category'),
+        document.getElementById('edit-drama-category'),
+        document.getElementById('watchlist-category-select')
+      ];
+      selects.forEach((sel) => {
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = appState.categories
+          .map((cat) => `<option value="${escapeAttr(cat)}">${escapeAttr(cat)}</option>`)
+          .join('');
+        if (prev && appState.categories.includes(prev)) {
+          sel.value = prev;
+        }
+      });
+    }
+
+    function toggleCategoryManager() {
+      const panel = document.getElementById('category-manager-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      renderCategoryListEditor();
+    }
+
+    function handleAddCategory(event) {
+      event.preventDefault();
+      const input = document.getElementById('new-category-name');
+      const name = input.value.trim();
+      if (!name) return;
+      if (!appState.categories.includes(name)) {
+        appState.categories.push(name);
+        saveAppState();
+        populateCategorySelects();
+        renderCategoryPills();
+        renderCategoryListEditor();
+        showToast(`Kategori "${name}" ditambahkan.`);
+      }
+      input.value = '';
+    }
+
+    function renameCategory(oldCat) {
+      const input = document.getElementById(`cat-rename-${CSS.escape(oldCat)}`);
+      if (!input) return;
+      const nextCat = input.value.trim();
+      if (!nextCat || nextCat === oldCat) return;
+      if (appState.categories.includes(nextCat)) {
+        showToast('Nama kategori sudah ada.');
+        return;
+      }
+      appState.categories = appState.categories.map((c) => (c === oldCat ? nextCat : c));
+      appState.dramas.forEach((d) => {
+        if (d.category === oldCat) d.category = nextCat;
+      });
+      appState.watchlist.forEach((w) => {
+        if (w.category === oldCat) w.category = nextCat;
+      });
+      if (selectedDramaCategory === oldCat) selectedDramaCategory = nextCat;
+      saveAppState();
+      populateCategorySelects();
+      renderCategoryPills();
+      renderCategoryListEditor();
+      renderDramaCards();
+      showToast(`Kategori diubah menjadi "${nextCat}".`);
+    }
+
+    function removeCategory(cat) {
+      if (appState.categories.length <= 1) {
+        showToast('Minimal harus ada 1 kategori.');
+        return;
+      }
+      const fallback = appState.categories.find((c) => c !== cat) || 'Umum';
+      appState.categories = appState.categories.filter((c) => c !== cat);
+      appState.dramas.forEach((d) => {
+        if (d.category === cat) d.category = fallback;
+      });
+      if (selectedDramaCategory === cat) selectedDramaCategory = 'ALL';
+      saveAppState();
+      populateCategorySelects();
+      renderCategoryPills();
+      renderCategoryListEditor();
+      renderDramaCards();
+      showToast(`Kategori "${cat}" dihapus.`);
+    }
+
+    function renderCategoryListEditor() {
+      const container = document.getElementById('category-list-editor');
+      if (!container) return;
+      container.innerHTML = appState.categories
+        .map((cat) => `
+          <div class="flex items-center gap-1.5 bg-white border border-purple-200 rounded-xl px-2.5 py-1.5">
+            <input
+              id="cat-rename-${escapeAttr(cat)}"
+              type="text"
+              value="${escapeAttr(cat)}"
+              class="w-28 text-xs font-bold text-slate-700 focus:outline-none border-b border-transparent focus:border-purple-400"
+            />
+            <button type="button" onclick="renameCategory('${escapeAttr(cat)}')" class="text-[11px] font-bold text-purple-600 hover:underline">Simpan</button>
+            <button type="button" onclick="removeCategory('${escapeAttr(cat)}')" class="text-xs font-bold text-rose-500 hover:text-rose-700 ml-1">✕</button>
+          </div>
+        `)
+        .join('');
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('drama-category-pills');
+      if (!container) return;
+      const allCats = ['ALL', ...appState.categories];
+      container.innerHTML = allCats
+        .map((cat) => {
+          const active = selectedDramaCategory === cat;
+          const label = cat === 'ALL' ? 'Semua Kategori' : cat;
+          return `
+            <button
+              type="button"
+              onclick="selectDramaCategory('${escapeAttr(cat)}')"
+              class="cheerful-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
+                active
+                  ? 'bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-xs'
+                  : 'bg-white/90 text-slate-600 border border-pink-100 hover:border-pink-300'
+              }"
+            >
+              ${escapeAttr(label)}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function selectDramaCategory(cat) {
+      selectedDramaCategory = cat;
+      renderCategoryPills();
+      renderDramaCards();
+    }
+
+    function resetDramaFilters() {
+      selectedDramaCategory = 'ALL';
+      const searchEl = document.getElementById('drama-search-input');
+      const statusEl = document.getElementById('drama-status-filter');
+      if (searchEl) searchEl.value = '';
+      if (statusEl) statusEl.value = 'ALL';
+      renderCategoryPills();
+      renderDramaCards();
+    }
+
+    function toggleAddDramaForm() {
+      const panel = document.getElementById('add-drama-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden') && !newDramaCastDrafts.length) {
+        addNewDramaCastRow(false);
+      }
+      populateCategorySelects();
+    }
+
+    function addNewDramaCastRow(showNotice = false) {
+      newDramaCastDrafts.push({
+        id: `cast-draft-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: '',
+        photo: ''
+      });
+      renderNewDramaCastRows();
+      if (showNotice) showToast('Baris pemain kecil ditambahkan.');
+    }
+
+    function updateNewDramaCastName(draftId, value) {
+      const item = newDramaCastDrafts.find((c) => c.id === draftId);
+      if (item) item.name = value;
+    }
+
+    async function handleNewDramaCastPhoto(event, draftId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const item = newDramaCastDrafts.find((c) => c.id === draftId);
+      if (!item) return;
+      item.photo = await readFileAsDataUrl(file);
+      renderNewDramaCastRows();
+      showToast('Foto kecil pemain siap.');
+    }
+
+    function removeNewDramaCastRow(draftId) {
+      newDramaCastDrafts = newDramaCastDrafts.filter((c) => c.id !== draftId);
+      renderNewDramaCastRows();
+    }
+
+    function renderNewDramaCastRows() {
+      const container = document.getElementById('new-drama-cast-list');
+      if (!container) return;
+
+      if (!newDramaCastDrafts.length) {
+        container.innerHTML = `<div class="col-span-full text-xs text-purple-700/80 py-1">Klik "+ Tambah Pemain" untuk mengisi nama dan 1 foto kecil tiap pemain.</div>`;
+        return;
+      }
+
+      container.innerHTML = newDramaCastDrafts
+        .map((member) => {
+          const thumb = member.photo || makePlaceholderSvg(member.name || 'PEMAIN', '#c084fc', '#ec4899');
+          return `
+            <div class="flex items-center gap-2.5 p-2 rounded-2xl bg-white border border-purple-200 shadow-2xs">
+              <img src="${escapeAttr(thumb)}" alt="${escapeAttr(member.name || 'Pemain')}" class="w-12 h-12 rounded-xl object-cover border shrink-0" />
+              <div class="min-w-0 flex-1 space-y-1">
+                <input
+                  type="text"
+                  value="${escapeAttr(member.name)}"
+                  oninput="updateNewDramaCastName('${member.id}', this.value)"
+                  placeholder="Nama pemain..."
+                  class="w-full px-2.5 py-1 rounded-lg border border-purple-100 text-xs font-semibold focus:outline-none focus:border-purple-400"
+                />
+                <label class="inline-block cursor-pointer px-2 py-0.5 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-bold">
+                  1 Foto
+                  <input type="file" accept="image/*" onchange="handleNewDramaCastPhoto(event, '${member.id}')" class="hidden" />
+                </label>
+              </div>
+              <button
+                type="button"
+                onclick="removeNewDramaCastRow('${member.id}')"
+                title="Hapus pemain"
+                class="w-6 h-6 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold flex items-center justify-center shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function handleAddDrama(event) {
+      event.preventDefault();
+      try {
+        const rawTitle = document.getElementById('new-drama-title').value.trim();
+        if (!rawTitle) return;
+        const upperTitle = rawTitle.toUpperCase();
+
+        const category = document.getElementById('new-drama-category').value || appState.categories[0] || 'Romantis';
+        const status = document.getElementById('new-drama-status').value || 'Selesai';
+        const rawRating = parseInt(document.getElementById('new-drama-rating').value, 10);
+        const rating = Number.isFinite(rawRating) ? String(Math.max(1, Math.min(10, rawRating))) : '';
+        const moodEmoji = document.getElementById('new-drama-mood-emoji')?.value?.trim() || '';
+        const ostTitle = document.getElementById('new-drama-ost-title').value.trim();
+        const ostUrl = document.getElementById('new-drama-ost-url').value.trim();
+        const note = document.getElementById('new-drama-note').value.trim();
+
+        const posterFile = document.getElementById('new-drama-poster-file').files?.[0];
+        const posterUrl = document.getElementById('new-drama-poster-url').value.trim();
+        const posterData = posterFile
+          ? await readFileAsDataUrl(posterFile)
+          : (posterUrl || makePlaceholderSvg(upperTitle, '#ec4899', '#8b5cf6'));
+
+        const validCastMembers = newDramaCastDrafts
+          .filter((m) => (m.name && m.name.trim()) || m.photo)
+          .map((m, idx) => ({
+            id: `cm-${Date.now()}-${idx}`,
+            name: (m.name && m.name.trim()) || `Pemain ${idx + 1}`,
+            photo: m.photo || makePlaceholderSvg((m.name && m.name.trim()) || `PEMAIN ${idx + 1}`, '#c084fc', '#ec4899')
+          }));
+
+        const newDrama = {
+          id: `dr-${Date.now()}`,
+          title: upperTitle,
+          category,
+          status,
+          rating,
+          moodEmoji,
+          ostTitle,
+          ostUrl,
+          note,
+          poster: posterData,
+          cast: validCastMembers[0]?.photo || makePlaceholderSvg(`${upperTitle} CAST`, '#a855f7', '#ec4899'),
+          castMembers: validCastMembers
+        };
+
+        appState.dramas.unshift(newDrama);
+        ensureDramaNoteExists(newDrama.id);
+        if (note) {
+          appState.dramaNotes[newDrama.id].text = note;
+        }
+        saveAppState();
+
+        document.getElementById('add-drama-form').reset();
+        updateRatingStarsPreview('new-drama-rating', 'new-drama-rating-stars');
+        newDramaCastDrafts = [];
+        renderNewDramaCastRows();
+        document.getElementById('add-drama-panel').classList.add('hidden');
+        renderCategoryPills();
+        renderDramaCards();
+        updateHomeCounts();
+        showToast(`Drama "${upperTitle}" berhasil ditambahkan!`);
+      } catch (err) {
+        console.error('Gagal menambah drama:', err);
+        showToast('Terjadi kesalahan saat menyimpan drama.');
+      }
+    }
+
+    // Simple Drama Cards: Only poster & title visible on the card
+    function renderDramaCards() {
+      const grid = document.getElementById('drama-cards-grid');
+      if (!grid) return;
+
+      const query = (document.getElementById('drama-search-input')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('drama-status-filter')?.value || 'ALL';
+
+      const filtered = appState.dramas.filter((d) => {
+        const matchCat = selectedDramaCategory === 'ALL' || d.category === selectedDramaCategory;
+        const matchStatus = statusFilter === 'ALL' || d.status === statusFilter;
+        const matchQuery = !query || String(d.title || '').toLowerCase().includes(query);
+        return matchCat && matchStatus && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full glass-card rounded-3xl p-8 text-center text-sm text-slate-500">Belum ada drama yang cocok dengan filter ini.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((drama) => {
+          const posterSrc = drama.poster || makePlaceholderSvg(drama.title, '#ec4899', '#8b5cf6');
+          return `
+            <button
+              type="button"
+              onclick="openDramaDetailModal('${drama.id}')"
+              class="cheerful-btn group text-left rounded-2xl overflow-hidden bg-white border border-pink-100 hover:border-pink-400 shadow-sm flex flex-col focus:outline-none focus:ring-2 focus:ring-pink-400"
+            >
+              <div class="aspect-[3/4] w-full overflow-hidden bg-pink-50">
+                <img
+                  src="${escapeAttr(posterSrc)}"
+                  alt="${escapeAttr(drama.title)}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+                />
+              </div>
+              <div class="p-3 sm:p-3.5 bg-white">
+                <div class="text-xs sm:text-sm font-black uppercase text-slate-800 line-clamp-2 leading-snug">
+                  ${escapeAttr(drama.title)}
+                </div>
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    // =========================================================================
+    // DRAMA DETAIL & EDIT MODAL
+    // =========================================================================
+    function syncModalOstCardPreview() {
+      const ostTitle = document.getElementById('edit-drama-ost-title')?.value?.trim() || '';
+      const ostUrl = document.getElementById('edit-drama-ost-url')?.value?.trim() || '';
+      const dramaTitle = document.getElementById('modal-drama-title')?.textContent?.trim() || 'OST';
+      const titleEl = document.getElementById('modal-ost-card-title');
+      const linkEl = document.getElementById('modal-ost-card-link');
+      const coverImg = document.getElementById('modal-ost-cover-preview');
+
+      if (titleEl) {
+        titleEl.textContent = ostTitle || (ostUrl ? `OST ${dramaTitle}` : 'Belum ada lagu OST');
+      }
+      if (linkEl) {
+        linkEl.textContent = ostUrl || 'Tambahkan link Spotify OST di bawah';
+      }
+      if (coverImg && (!coverImg.getAttribute('src') || coverImg.dataset.autoGenerated === 'true')) {
+        coverImg.src = makePlaceholderSvg(ostTitle || `OST ${dramaTitle}`, '#ec4899', '#0ea5e9');
+        coverImg.dataset.autoGenerated = 'true';
+      }
+    }
+
+    function openDramaDetailModal(dramaId) {
+      const drama = appState.dramas.find((d) => d.id === dramaId);
+      if (!drama) return;
+
+      activeModalDramaId = dramaId;
+      populateCategorySelects();
+
+      const catBadge = document.getElementById('modal-drama-category-badge');
+      const titleEl = document.getElementById('modal-drama-title');
+      if (catBadge) catBadge.textContent = `${drama.category || 'Umum'} • ${drama.status || 'Selesai'}`;
+      if (titleEl) titleEl.textContent = drama.title;
+
+      const posterPreview = document.getElementById('edit-drama-poster-preview');
+      const posterUrlInput = document.getElementById('edit-drama-poster-url');
+
+      if (posterPreview) posterPreview.src = drama.poster || makePlaceholderSvg(drama.title, '#ec4899', '#8b5cf6');
+      if (posterUrlInput) posterUrlInput.value = drama.poster && drama.poster.startsWith('http') ? drama.poster : '';
+
+      const catSel = document.getElementById('edit-drama-category');
+      const statusSel = document.getElementById('edit-drama-status');
+      const ratingInp = document.getElementById('edit-drama-rating');
+      const moodInp = document.getElementById('edit-drama-mood-emoji');
+      const ostTitleInp = document.getElementById('edit-drama-ost-title');
+      const ostUrlInp = document.getElementById('edit-drama-ost-url');
+      const noteInp = document.getElementById('edit-drama-note');
+
+      if (catSel) catSel.value = drama.category || appState.categories[0] || 'Romantis';
+      if (statusSel) statusSel.value = drama.status || 'Selesai';
+      if (ratingInp) ratingInp.value = drama.rating || '';
+      updateRatingStarsPreview('edit-drama-rating', 'edit-drama-rating-stars');
+      if (moodInp) moodInp.value = drama.moodEmoji || '';
+      if (ostTitleInp) ostTitleInp.value = drama.ostTitle || '';
+      if (ostUrlInp) ostUrlInp.value = drama.ostUrl || '';
+      if (noteInp) noteInp.value = drama.note || '';
+
+      const ostCoverImg = document.getElementById('modal-ost-cover-preview');
+      if (ostCoverImg) {
+        if (drama.ostCover) {
+          ostCoverImg.src = drama.ostCover;
+          ostCoverImg.dataset.autoGenerated = 'false';
+        } else {
+          ostCoverImg.src = makePlaceholderSvg(drama.ostTitle || `OST ${drama.title}`, '#ec4899', '#0ea5e9');
+          ostCoverImg.dataset.autoGenerated = 'true';
+        }
+      }
+      syncModalOstCardPreview();
+
+      currentModalCastMembers = Array.isArray(drama.castMembers) && drama.castMembers.length
+        ? drama.castMembers.map((m, i) => ({
+            id: m.id || `cm-${i}-${Date.now()}`,
+            name: m.name || '',
+            photo: m.photo || ''
+          }))
+        : (drama.cast ? [{
+            id: `cm-legacy-${Date.now()}`,
+            name: 'Pemain Utama',
+            photo: drama.cast
+          }] : []);
+      renderModalCastMembersGrid();
+
+      const modal = document.getElementById('drama-detail-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeDramaModal() {
+      const modal = document.getElementById('drama-detail-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+      activeModalDramaId = null;
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target && event.target.id === 'drama-detail-modal') {
+        closeDramaModal();
+      }
+    }
+
+    async function handleEditMediaUpload(event, kind) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await readFileAsDataUrl(file);
+      if (kind === 'poster') {
+        const img = document.getElementById('edit-drama-poster-preview');
+        if (img) img.src = dataUrl;
+      } else if (kind === 'ostCover') {
+        const img = document.getElementById('modal-ost-cover-preview');
+        if (img) {
+          img.src = dataUrl;
+          img.dataset.autoGenerated = 'false';
+        }
+      }
+      showToast('Foto diperbarui. Klik Simpan Perubahan untuk menyimpan.');
+    }
+
+    function updatePreviewFromUrl(kind) {
+      if (kind === 'poster') {
+        const url = document.getElementById('edit-drama-poster-url')?.value?.trim();
+        const img = document.getElementById('edit-drama-poster-preview');
+        if (url && img) img.src = url;
+      }
+    }
+
+    function addModalCastMember() {
+      currentModalCastMembers.push({
+        id: `cm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: '',
+        photo: ''
+      });
+      renderModalCastMembersGrid();
+    }
+
+    function updateModalCastMemberName(memberId, value) {
+      const member = currentModalCastMembers.find((m) => m.id === memberId);
+      if (member) member.name = value;
+    }
+
+    async function handleModalCastMemberPhoto(event, memberId) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const member = currentModalCastMembers.find((m) => m.id === memberId);
+      if (!member) return;
+      member.photo = await readFileAsDataUrl(file);
+      renderModalCastMembersGrid();
+      showToast('Foto kecil pemain diperbarui.');
+    }
+
+    function deleteModalCastMember(memberId) {
+      currentModalCastMembers = currentModalCastMembers.filter((m) => m.id !== memberId);
+      renderModalCastMembersGrid();
+    }
+
+    function renderModalCastMembersGrid() {
+      const grid = document.getElementById('edit-drama-cast-members-grid');
+      if (!grid) return;
+
+      if (!currentModalCastMembers.length) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-purple-700/80 py-1">Belum ada pemain kecil ditambahkan. Klik "+ Tambah Pemain" untuk menambah beberapa pemain beserta 1 fotonya.</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentModalCastMembers
+        .map((member, idx) => {
+          const thumb = member.photo || makePlaceholderSvg(member.name || `PEMAIN ${idx + 1}`, '#c084fc', '#ec4899');
+          return `
+            <div class="relative rounded-xl bg-white border border-purple-200 p-1.5 flex flex-col items-center text-center gap-1 shadow-2xs">
+              <button
+                type="button"
+                onclick="deleteModalCastMember('${member.id}')"
+                title="Hapus pemain"
+                class="absolute top-1 right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] font-bold flex items-center justify-center shadow"
+              >
+                ✕
+              </button>
+              <img src="${escapeAttr(thumb)}" alt="${escapeAttr(member.name || 'Pemain')}" class="w-11 h-11 rounded-lg object-cover border border-purple-100" />
+              <input
+                type="text"
+                value="${escapeAttr(member.name)}"
+                oninput="updateModalCastMemberName('${member.id}', this.value)"
+                placeholder="Nama pemain..."
+                class="w-full px-1.5 py-0.5 rounded-md border border-purple-100 text-[10px] font-bold text-slate-800 text-center focus:outline-none focus:border-purple-400"
+              />
+              <label class="cursor-pointer w-full px-1.5 py-0.5 rounded-md bg-purple-100 hover:bg-purple-200 text-purple-800 text-[9px] font-bold">
+                Foto Kecil
+                <input type="file" accept="image/*" onchange="handleModalCastMemberPhoto(event, '${member.id}')" class="hidden" />
+              </label>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function handleAddExtraCastPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files) {
+        const dataUrl = await readFileAsDataUrl(file);
+        currentModalExtraCast.push({
+          id: `extra-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          src: dataUrl
+        });
+      }
+      renderModalExtraCastGrid();
+      event.target.value = '';
+      showToast(`${files.length} foto ditambahkan ke galeri.`);
+    }
+
+    function deleteExtraCastPhoto(photoId) {
+      currentModalExtraCast = currentModalExtraCast.filter((p) => p.id !== photoId);
+      renderModalExtraCastGrid();
+    }
+
+    function renderModalExtraCastGrid() {
+      const grid = document.getElementById('edit-drama-extra-cast-grid');
+      if (!grid) return;
+
+      if (!currentModalExtraCast.length) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-sky-700/80 py-1">Belum ada foto tambahan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = currentModalExtraCast
+        .map((item) => `
+          <div class="relative rounded-xl overflow-hidden border border-sky-200 bg-white aspect-square">
+            <img src="${escapeAttr(item.src)}" alt="Foto Tambahan" class="w-full h-full object-cover" />
+            <button
+              type="button"
+              onclick="deleteExtraCastPhoto('${item.id}')"
+              class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow"
+            >
+              ✕
+            </button>
+          </div>
+        `)
+        .join('');
+    }
+
+    function saveDramaModalChanges() {
+      if (!activeModalDramaId) return;
+      const idx = appState.dramas.findIndex((d) => d.id === activeModalDramaId);
+      if (idx === -1) return;
+
+      const upperTitle = appState.dramas[idx].title;
+      const posterSrc = document.getElementById('edit-drama-poster-preview')?.src || appState.dramas[idx].poster;
+      const ostCoverImg = document.getElementById('modal-ost-cover-preview');
+      const ostCoverSrc = ostCoverImg && ostCoverImg.dataset.autoGenerated !== 'true'
+        ? ostCoverImg.src
+        : (appState.dramas[idx].ostCover || '');
+      const rawRating = parseInt(document.getElementById('edit-drama-rating')?.value, 10);
+      const cleanedRating = Number.isFinite(rawRating) ? String(Math.max(1, Math.min(10, rawRating))) : '';
+      const cleanedMood = document.getElementById('edit-drama-mood-emoji')?.value?.trim() || '';
+      const cleanedCastMembers = currentModalCastMembers
+        .filter((m) => (m.name && m.name.trim()) || m.photo)
+        .map((m, i) => ({
+          id: m.id || `cm-${Date.now()}-${i}`,
+          name: (m.name && m.name.trim()) || `Pemain ${i + 1}`,
+          photo: m.photo || makePlaceholderSvg((m.name && m.name.trim()) || `PEMAIN ${i + 1}`, '#c084fc', '#ec4899')
+        }));
+
+      appState.dramas[idx] = {
+        ...appState.dramas[idx],
+        title: upperTitle,
+        category: document.getElementById('edit-drama-category')?.value || appState.dramas[idx].category,
+        status: document.getElementById('edit-drama-status')?.value || appState.dramas[idx].status,
+        rating: cleanedRating,
+        moodEmoji: cleanedMood,
+        ostTitle: document.getElementById('edit-drama-ost-title')?.value?.trim() || '',
+        ostUrl: document.getElementById('edit-drama-ost-url')?.value?.trim() || '',
+        ostCover: ostCoverSrc,
+        note: document.getElementById('edit-drama-note')?.value?.trim() || '',
+        poster: posterSrc,
+        cast: cleanedCastMembers[0]?.photo || appState.dramas[idx].cast,
+        castMembers: cleanedCastMembers
+      };
+
+      saveAppState();
+      renderDramaCards();
+      renderNotesDramaGrid();
+      closeDramaModal();
+      showToast(`Perubahan pada "${upperTitle}" tersimpan!`);
+    }
+
+    function confirmDeleteDramaFromModal() {
+      if (!activeModalDramaId) return;
+      const btn = document.getElementById('delete-drama-modal-btn');
+      if (!btn) return;
+
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Klik Lagi untuk Hapus';
+        btn.className = 'cheerful-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold';
+        showToast('Klik "Klik Lagi untuk Hapus" untuk mengonfirmasi.');
+        setTimeout(() => {
+          if (btn) {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Hapus Drama';
+            btn.className = 'cheerful-btn px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-extrabold';
+          }
+        }, 3500);
+        return;
+      }
+
+      const targetId = activeModalDramaId;
+      const targetTitle = appState.dramas.find((d) => d.id === targetId)?.title || 'Drama';
+      appState.dramas = appState.dramas.filter((d) => d.id !== targetId);
+      delete appState.dramaNotes[targetId];
+      if (activeNoteDramaId === targetId) {
+        activeNoteDramaId = null;
+      }
+      saveAppState();
+      closeDramaModal();
+      renderDramaCards();
+      renderNotesDramaGrid();
+      updateHomeCounts();
+      showToast(`"${targetTitle}" dihapus.`);
+    }
+
+    function playModalDramaOst() {
+      const ostTitle = document.getElementById('edit-drama-ost-title')?.value?.trim();
+      const ostUrl = document.getElementById('edit-drama-ost-url')?.value?.trim();
+      const dramaTitle = document.getElementById('modal-drama-title')?.textContent || 'Drama';
+      if (!ostUrl) {
+        showToast('Link OST Spotify belum diisi.');
+        return;
+      }
+      playSpotifyTrack(ostTitle || `OST ${dramaTitle}`, ostUrl, `OST ${dramaTitle}`);
+    }
+
+    function openNoteSheetFromModal() {
+      if (!activeModalDramaId) return;
+      const id = activeModalDramaId;
+      closeDramaModal();
+      navigateTo('notes');
+      openNoteSheet(id);
+    }
+
+    // =========================================================================
+    // SPIN WATCHLIST WHEEL
+    // =========================================================================
+    function handleAddWatchlistItem(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('watchlist-title-input');
+      const catSelect = document.getElementById('watchlist-category-select');
+      const ostInput = document.getElementById('watchlist-ost-input');
+
+      const title = titleInput.value.trim().toUpperCase();
+      if (!title) return;
+
+      appState.watchlist.push({
+        id: `wl-${Date.now()}`,
+        title,
+        category: catSelect.value || appState.categories[0] || 'Romantis',
+        ost: ostInput.value.trim()
+      });
+      saveAppState();
+
+      titleInput.value = '';
+      ostInput.value = '';
+      renderWatchlistItems();
+      drawSpinWheel();
+      updateHomeCounts();
+      showToast(`"${title}" masuk ke Spin Watchlist!`);
+    }
+
+    function deleteWatchlistItem(itemId) {
+      appState.watchlist = appState.watchlist.filter((w) => w.id !== itemId);
+      if (lastSpinWinner && lastSpinWinner.id === itemId) {
+        lastSpinWinner = null;
+        document.getElementById('spin-winner-box')?.classList.add('hidden');
+      }
+      saveAppState();
+      renderWatchlistItems();
+      drawSpinWheel();
+      updateHomeCounts();
+    }
+
+    function renderWatchlistItems() {
+      const container = document.getElementById('watchlist-items-container');
+      const label = document.getElementById('watchlist-count-label');
+      if (!container) return;
+
+      if (label) label.textContent = `${appState.watchlist.length} judul`;
+
+      if (!appState.watchlist.length) {
+        container.innerHTML = `<div class="text-xs text-slate-400 py-3 text-center">Watchlist masih kosong. Tambahkan judul drama di atas!</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.watchlist
+        .map((item) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-purple-50/70 border border-purple-100">
+            <div class="min-w-0">
+              <div class="text-xs font-black uppercase text-slate-800 truncate">${escapeAttr(item.title)}</div>
+              <div class="text-[11px] text-purple-700">${escapeAttr(item.category)}${item.ost ? ` • ${escapeAttr(item.ost)}` : ''}</div>
+            </div>
+            <button
+              type="button"
+              onclick="deleteWatchlistItem('${item.id}')"
+              class="w-6 h-6 rounded-lg hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-xs font-bold flex items-center justify-center shrink-0"
+            >
+              ✕
+            </button>
+          </div>
+        `)
+        .join('');
+    }
+
+    function drawSpinWheel() {
+      const canvas = document.getElementById('spin-wheel-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const cx = size / 2;
+      const cy = size / 2;
+      const radius = size / 2 - 6;
+
+      ctx.clearRect(0, 0, size, size);
+
+      const items = appState.watchlist;
+      if (!items.length) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#f3e8ff';
+        ctx.fill();
+        ctx.fillStyle = '#7e22ce';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Tambah Watchlist Dulu', cx, cy);
+        return;
+      }
+
+      const palette = ['#ec4899', '#8b5cf6', '#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#6366f1', '#14b8a6'];
+      const sliceAngle = (Math.PI * 2) / items.length;
+
+      items.forEach((item, index) => {
+        const start = wheelCurrentAngle + index * sliceAngle;
+        const end = start + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = palette[index % palette.length];
+        ctx.fill();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px sans-serif';
+        const shortLabel = String(item.title || '').slice(0, 16);
+        ctx.fillText(shortLabel, radius - 14, 4);
+        ctx.restore();
+      });
+
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#ec4899';
+      ctx.stroke();
+    }
+
+    function spinWatchlistWheel() {
+      if (isWheelSpinning) return;
+      if (!appState.watchlist.length) {
+        showToast('Tambahkan minimal 1 drama ke watchlist dulu!');
+        return;
+      }
+
+      isWheelSpinning = true;
+      const spinBtn = document.getElementById('spin-wheel-btn');
+      if (spinBtn) spinBtn.disabled = true;
+
+      const extraSpins = (5 + Math.floor(Math.random() * 4)) * Math.PI * 2;
+      const randomOffset = Math.random() * Math.PI * 2;
+      const targetAngle = wheelCurrentAngle + extraSpins + randomOffset;
+      const duration = 2600;
+      const startTime = performance.now();
+      const initialAngle = wheelCurrentAngle;
+
+      function animateFrame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3);
+        wheelCurrentAngle = initialAngle + (targetAngle - initialAngle) * eased;
+        drawSpinWheel();
+
+        if (t < 1) {
+          requestAnimationFrame(animateFrame);
+        } else {
+          isWheelSpinning = false;
+          if (spinBtn) spinBtn.disabled = false;
+          determineSpinWinner();
+        }
+      }
+
+      requestAnimationFrame(animateFrame);
+    }
+
+    function determineSpinWinner() {
+      const items = appState.watchlist;
+      if (!items.length) return;
+      const sliceAngle = (Math.PI * 2) / items.length;
+      // Top pointer is at -PI/2 (or 3*PI/2)
+      const pointerAngle = (Math.PI * 1.5 - wheelCurrentAngle) % (Math.PI * 2);
+      const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+      const winnerIdx = Math.floor(normalized / sliceAngle) % items.length;
+
+      lastSpinWinner = items[winnerIdx];
+      const box = document.getElementById('spin-winner-box');
+      const titleEl = document.getElementById('spin-winner-title');
+      const metaEl = document.getElementById('spin-winner-meta');
+
+      if (titleEl) titleEl.textContent = lastSpinWinner.title;
+      if (metaEl) metaEl.textContent = `Kategori: ${lastSpinWinner.category}${lastSpinWinner.ost ? ` • ${lastSpinWinner.ost}` : ''}`;
+      if (box) box.classList.remove('hidden');
+
+      showToast(`Terpilih: ${lastSpinWinner.title}!`);
+    }
+
+    function moveWinnerToDramaList() {
+      if (!lastSpinWinner) return;
+      const winner = lastSpinWinner;
+      const upperTitle = String(winner.title || '').toUpperCase();
+
+      const newDrama = {
+        id: `dr-${Date.now()}`,
+        title: upperTitle,
+        category: winner.category || appState.categories[0] || 'Romantis',
+        status: 'Sedang Ditonton',
+        rating: '',
+        ostTitle: winner.ost || '',
+        ostUrl: '',
+        note: 'Dipindahkan dari Spin Watchlist.',
+        poster: makePlaceholderSvg(upperTitle, '#ec4899', '#8b5cf6'),
+        cast: makePlaceholderSvg(`${upperTitle} CAST`, '#a855f7', '#ec4899'),
+        castMembers: [],
+        extraCast: []
+      };
+
+      appState.dramas.unshift(newDrama);
+      ensureDramaNoteExists(newDrama.id);
+      appState.watchlist = appState.watchlist.filter((w) => w.id !== winner.id);
+      lastSpinWinner = null;
+
+      saveAppState();
+      document.getElementById('spin-winner-box')?.classList.add('hidden');
+      renderWatchlistItems();
+      drawSpinWheel();
+      renderDramaCards();
+      updateHomeCounts();
+      showToast(`"${upperTitle}" dipindahkan ke Daftar Drama!`);
+    }
+
+    // =========================================================================
+    // PAGE 4: UNIFIED PER-DRAMA NOTE SHEET (TEXT + DOODLES + STICKERS + UNDO)
+    // =========================================================================
+    function renderNotesDramaGrid() {
+      const gridView = document.getElementById('notes-grid-view');
+      const sheetView = document.getElementById('note-sheet-view');
+      const grid = document.getElementById('notes-drama-grid');
+
+      if (!gridView || !sheetView || !grid) return;
+
+      if (activeNoteDramaId) {
+        gridView.classList.add('hidden');
+        sheetView.classList.remove('hidden');
+        return;
+      }
+
+      gridView.classList.remove('hidden');
+      sheetView.classList.add('hidden');
+
+      if (!appState.dramas.length) {
+        grid.innerHTML = `<div class="col-span-full text-sm text-slate-500 text-center py-6">Belum ada drama. Tambahkan drama di halaman Daftar Drama terlebih dahulu.</div>`;
+        return;
+      }
+
+      grid.innerHTML = appState.dramas
+        .map((drama) => {
+          const n = ensureDramaNoteExists(drama.id);
+          const previewText = (n.text || n.quote || drama.note || 'Klik untuk mulai menulis catatan, mencoret, dan menempel stiker...').slice(0, 140);
+          const stickerCount = Array.isArray(n.stickers) ? n.stickers.length : 0;
+          return `
+            <button
+              type="button"
+              onclick="openNoteSheet('${drama.id}')"
+              class="cheerful-btn min-h-[168px] sm:min-h-[184px] text-left rounded-3xl bg-white/95 hover:bg-pink-50/70 border border-pink-100 hover:border-pink-300 p-5 flex flex-col justify-between gap-3 shadow-sm"
+            >
+              <div class="space-y-2 w-full">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full text-[11px] font-extrabold uppercase bg-pink-100 text-pink-700 truncate">${escapeAttr(drama.category || 'Drama')}</span>
+                  <span class="text-xs font-bold text-purple-600 shrink-0">${stickerCount} stiker</span>
+                </div>
+                <div class="text-base sm:text-lg font-black uppercase text-slate-800 line-clamp-2 leading-snug">${escapeAttr(drama.title)}</div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 line-clamp-2 w-full leading-relaxed">${escapeAttr(previewText)}</p>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    function openNoteSheet(dramaId) {
+      const drama = appState.dramas.find((d) => d.id === dramaId);
+      if (!drama) return;
+
+      activeNoteDramaId = dramaId;
+      noteUndoStack = [];
+      pendingTextSnapshot = null;
+      updateUndoButtonState();
+
+      const noteObj = ensureDramaNoteExists(dramaId);
+      if (!noteObj.text && drama.note) {
+        noteObj.text = drama.note;
+      }
+
+      document.getElementById('notes-grid-view')?.classList.add('hidden');
+      document.getElementById('note-sheet-view')?.classList.remove('hidden');
+
+      const titleEl = document.getElementById('active-note-drama-title');
+      const ostEl = document.getElementById('active-note-ost-info');
+      const quoteInp = document.getElementById('note-quote-input');
+      const bodyTa = document.getElementById('note-body-textarea');
+      const themeSel = document.getElementById('note-theme-select');
+
+      if (titleEl) titleEl.textContent = drama.title;
+      if (ostEl) ostEl.textContent = drama.ostTitle ? `OST: ${drama.ostTitle}` : 'Belum ada OST tercatat';
+      if (quoteInp) quoteInp.value = noteObj.quote || '';
+      if (bodyTa) bodyTa.value = noteObj.text || '';
+      if (themeSel) themeSel.value = noteObj.theme || 'pastel-pink';
+
+      applyNoteThemeClass(noteObj.theme || 'pastel-pink');
+      setNoteInteractionMode('text');
+      renderNoteStickers();
+      renderNoteVoiceNotes();
+
+      requestAnimationFrame(() => {
+        resizeNoteCanvasToSurface(true);
+      });
+    }
+
+    function closeNoteSheet() {
+      commitPendingTextSnapshot();
+      activeNoteDramaId = null;
+      noteUndoStack = [];
+      renderNotesDramaGrid();
+    }
+
+    function openNoteDramaSpotify() {
+      if (!activeNoteDramaId) return;
+      const drama = appState.dramas.find((d) => d.id === activeNoteDramaId);
+      if (!drama) return;
+      if (drama.ostUrl) {
+        playSpotifyTrack(drama.ostTitle || `OST ${drama.title}`, drama.ostUrl, `OST ${drama.title}`);
+      } else {
+        window.open(`https://open.spotify.com/search/${encodeURIComponent(drama.ostTitle || drama.title)}`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function applyNoteThemeClass(themeName) {
+      const surface = document.getElementById('unified-note-surface');
+      if (!surface) return;
+      const themes = ['pastel-pink', 'lavender-grid', 'mint-lines', 'warm-cream', 'sky-breeze'];
+      themes.forEach((t) => surface.classList.remove(`note-theme-${t}`));
+      surface.classList.add(`note-theme-${themes.includes(themeName) ? themeName : 'pastel-pink'}`);
+    }
+
+    function changeNoteTheme(themeName) {
+      if (!activeNoteDramaId) return;
+      recordNoteUndoSnapshot();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.theme = themeName;
+      applyNoteThemeClass(themeName);
+      saveAppState();
+    }
+
+    function setNoteInteractionMode(mode) {
+      noteInteractionMode = mode;
+      const btnText = document.getElementById('mode-btn-text');
+      const btnDraw = document.getElementById('mode-btn-draw');
+      const drawCanvas = document.getElementById('note-drawing-canvas');
+      const bodyTa = document.getElementById('note-body-textarea');
+      const quoteInp = document.getElementById('note-quote-input');
+
+      if (mode === 'draw') {
+        if (btnDraw) btnDraw.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-purple-600 shadow-2xs';
+        if (btnText) btnText.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600';
+        if (drawCanvas) drawCanvas.classList.remove('pointer-events-none');
+        if (bodyTa) bodyTa.classList.add('pointer-events-none');
+        if (quoteInp) quoteInp.classList.add('pointer-events-none');
+        showToast('Mode Coret aktif: coret bebas di atas lembar catatan.');
+      } else {
+        if (btnText) btnText.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-white text-pink-600 shadow-2xs';
+        if (btnDraw) btnDraw.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600';
+        if (drawCanvas) drawCanvas.classList.add('pointer-events-none');
+        if (bodyTa) bodyTa.classList.remove('pointer-events-none');
+        if (quoteInp) quoteInp.classList.remove('pointer-events-none');
+      }
+    }
+
+    // Undo Snapshot System for Note Sheet
+    function createNoteSnapshot() {
+      if (!activeNoteDramaId) return null;
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      return JSON.stringify({
+        quote: noteObj.quote || '',
+        text: noteObj.text || '',
+        theme: noteObj.theme || 'pastel-pink',
+        drawingDataUrl: noteObj.drawingDataUrl || '',
+        stickers: Array.isArray(noteObj.stickers) ? noteObj.stickers : [],
+        voiceNotes: Array.isArray(noteObj.voiceNotes) ? noteObj.voiceNotes : []
+      });
+    }
+
+    function recordNoteUndoSnapshot(explicitSnap = null) {
+      if (!activeNoteDramaId) return;
+      const snap = explicitSnap || createNoteSnapshot();
+      if (!snap) return;
+      if (noteUndoStack[noteUndoStack.length - 1] !== snap) {
+        noteUndoStack.push(snap);
+        if (noteUndoStack.length > 30) {
+          noteUndoStack.shift();
+        }
+        updateUndoButtonState();
+      }
+    }
+
+    function snapshotTextBeforeEdit() {
+      if (!pendingTextSnapshot) {
+        pendingTextSnapshot = createNoteSnapshot();
+      }
+    }
+
+    function commitPendingTextSnapshot() {
+      if (pendingTextSnapshot) {
+        const current = createNoteSnapshot();
+        if (current && current !== pendingTextSnapshot) {
+          recordNoteUndoSnapshot(pendingTextSnapshot);
+        }
+        pendingTextSnapshot = null;
+      }
+    }
+
+    function updateUndoButtonState() {
+      const btn = document.getElementById('note-undo-btn');
+      if (btn) {
+        btn.disabled = noteUndoStack.length === 0;
+      }
+    }
+
+    function undoNoteAction() {
+      if (!activeNoteDramaId || !noteUndoStack.length) return;
+      commitPendingTextSnapshot();
+      const prevRaw = noteUndoStack.pop();
+      updateUndoButtonState();
+
+      try {
+        const prev = JSON.parse(prevRaw);
+        const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+        noteObj.quote = prev.quote || '';
+        noteObj.text = prev.text || '';
+        noteObj.theme = prev.theme || 'pastel-pink';
+        noteObj.drawingDataUrl = prev.drawingDataUrl || '';
+        noteObj.stickers = Array.isArray(prev.stickers) ? prev.stickers : [];
+        noteObj.voiceNotes = Array.isArray(prev.voiceNotes) ? prev.voiceNotes : [];
+
+        const quoteInp = document.getElementById('note-quote-input');
+        const bodyTa = document.getElementById('note-body-textarea');
+        const themeSel = document.getElementById('note-theme-select');
+        if (quoteInp) quoteInp.value = noteObj.quote;
+        if (bodyTa) bodyTa.value = noteObj.text;
+        if (themeSel) themeSel.value = noteObj.theme;
+
+        applyNoteThemeClass(noteObj.theme);
+        renderNoteStickers();
+        renderNoteVoiceNotes();
+        resizeNoteCanvasToSurface(true);
+        saveAppState();
+        showToast('Aksi dibatalkan (Undo).');
+      } catch (err) {
+        console.error('Gagal undo:', err);
+      }
+    }
+
+    function handleNoteQuoteInput(val) {
+      if (!activeNoteDramaId) return;
+      snapshotTextBeforeEdit();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.quote = val;
+      saveAppState();
+    }
+
+    function handleNoteBodyInput(val) {
+      if (!activeNoteDramaId) return;
+      snapshotTextBeforeEdit();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.text = val;
+      saveAppState();
+    }
+
+    // Freehand Drawing on Note Canvas
+    function initNoteDrawingEvents() {
+      const canvas = document.getElementById('note-drawing-canvas');
+      if (!canvas) return;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!activeNoteDramaId || noteInteractionMode !== 'draw') return;
+        e.preventDefault();
+        recordNoteUndoSnapshot();
+        isDrawingStroke = true;
+        canvas.setPointerCapture(e.pointerId);
+        lastDrawPoint = getCanvasCoords(canvas, e);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isDrawingStroke || !lastDrawPoint) return;
+        e.preventDefault();
+        const pt = getCanvasCoords(canvas, e);
+        const ctx = canvas.getContext('2d');
+        const color = document.getElementById('note-pen-color')?.value || '#ec4899';
+        const size = Number(document.getElementById('note-pen-size')?.value || 4);
+
+        ctx.beginPath();
+        ctx.moveTo(lastDrawPoint.x, lastDrawPoint.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        lastDrawPoint = pt;
+      });
+
+      const finishStroke = () => {
+        if (!isDrawingStroke) return;
+        isDrawingStroke = false;
+        lastDrawPoint = null;
+        if (activeNoteDramaId) {
+          const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+          noteObj.drawingDataUrl = canvas.toDataURL('image/png');
+          saveAppState();
+        }
+      };
+
+      canvas.addEventListener('pointerup', finishStroke);
+      canvas.addEventListener('pointercancel', finishStroke);
+    }
+
+    function getCanvasCoords(canvas, event) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: ((event.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((event.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function resizeNoteCanvasToSurface(restoreImage = true) {
+      const surface = document.getElementById('unified-note-surface');
+      const canvas = document.getElementById('note-drawing-canvas');
+      if (!surface || !canvas || !activeNoteDramaId) return;
+
+      const rect = surface.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const ctx = canvas.getContext('2d');
+      const existingData = restoreImage
+        ? (ensureDramaNoteExists(activeNoteDramaId).drawingDataUrl || '')
+        : canvas.toDataURL('image/png');
+
+      canvas.width = Math.round(rect.width);
+      canvas.height = Math.round(rect.height);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (existingData) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        };
+        img.src = existingData;
+      }
+    }
+
+    function clearCurrentNoteDrawing() {
+      if (!activeNoteDramaId) return;
+      const canvas = document.getElementById('note-drawing-canvas');
+      if (!canvas) return;
+      recordNoteUndoSnapshot();
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.drawingDataUrl = '';
+      saveAppState();
+      showToast('Coretan dihapus.');
+    }
+
+    // Frameless Stickers: Click to place cleanly, drag freely, long-press to delete
+    function createStickerObject(payload) {
+      return {
+        id: `stk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        xPercent: 45 + Math.random() * 14,
+        yPercent: 32 + Math.random() * 18,
+        ...payload
+      };
+    }
+
+    function appendStickerToActiveNote(stickerObj) {
+      if (!activeNoteDramaId) {
+        showToast('Buka salah satu lembar catatan drama dulu.');
+        return;
+      }
+      commitPendingTextSnapshot();
+      recordNoteUndoSnapshot();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      if (!Array.isArray(noteObj.stickers)) noteObj.stickers = [];
+      noteObj.stickers.push(stickerObj);
+      saveAppState();
+      renderNoteStickers();
+      showToast('Stiker dipasang! Geser bebas atau tahan untuk menghapus.');
+    }
+
+    function addEmojiSticker(emoji) {
+      appendStickerToActiveNote(createStickerObject({
+        type: 'emoji',
+        value: emoji,
+        size: 36
+      }));
+    }
+
+    function addCustomTextSticker() {
+      const input = document.getElementById('custom-sticker-text');
+      const text = input?.value?.trim();
+      if (!text) {
+        showToast('Ketik tulisan stiker terlebih dahulu.');
+        return;
+      }
+      appendStickerToActiveNote(createStickerObject({
+        type: 'text',
+        value: text,
+        size: 16
+      }));
+      input.value = '';
+    }
+
+    async function addCustomImageSticker(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const dataUrl = await readFileAsDataUrl(file);
+      appendStickerToActiveNote(createStickerObject({
+        type: 'image',
+        value: dataUrl,
+        size: 84
+      }));
+      event.target.value = '';
+    }
+
+    function renderNoteStickers() {
+      const layer = document.getElementById('note-stickers-layer');
+      const surface = document.getElementById('unified-note-surface');
+      if (!layer || !surface || !activeNoteDramaId) return;
+
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      const stickers = Array.isArray(noteObj.stickers) ? noteObj.stickers : [];
+      layer.innerHTML = '';
+
+      stickers.forEach((sticker) => {
+        const el = document.createElement('div');
+        el.className = 'frameless-sticker pointer-events-auto';
+        el.style.left = `${sticker.xPercent}%`;
+        el.style.top = `${sticker.yPercent}%`;
+
+        if (sticker.type === 'emoji') {
+          el.style.fontSize = `${sticker.size || 36}px`;
+          el.style.lineHeight = '1';
+          el.textContent = sticker.value;
+        } else if (sticker.type === 'text') {
+          el.style.fontSize = `${sticker.size || 16}px`;
+          el.className += ' font-black uppercase text-pink-600';
+          el.style.textShadow = '0 2px 8px rgba(255,255,255,0.95)';
+          el.textContent = sticker.value;
+        } else if (sticker.type === 'image') {
+          const img = document.createElement('img');
+          img.src = sticker.value;
+          img.alt = 'Stiker';
+          img.draggable = false;
+          img.style.width = `${sticker.size || 84}px`;
+          img.style.height = `${sticker.size || 84}px`;
+          img.className = 'object-contain pointer-events-none select-none';
+          el.appendChild(img);
+        }
+
+        // Pointer drag + long-press (520ms) to open delete prompt
+        let longPressTimer = null;
+        let isDraggingSticker = false;
+        let movedDistance = 0;
+        let startClientX = 0;
+        let startClientY = 0;
+        let dragSnapshotTaken = false;
+
+        el.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          commitPendingTextSnapshot();
+          el.setPointerCapture(e.pointerId);
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          movedDistance = 0;
+          isDraggingSticker = true;
+          dragSnapshotTaken = false;
+
+          clearTimeout(longPressTimer);
+          longPressTimer = setTimeout(() => {
+            if (movedDistance < 8) {
+              isDraggingSticker = false;
+              openStickerDeleteModal(sticker.id);
+            }
+          }, 520);
+        });
+
+        el.addEventListener('pointermove', (e) => {
+          if (!isDraggingSticker) return;
+          e.stopPropagation();
+          const dx = e.clientX - startClientX;
+          const dy = e.clientY - startClientY;
+          movedDistance = Math.hypot(dx, dy);
+
+          if (movedDistance > 6) {
+            clearTimeout(longPressTimer);
+            if (!dragSnapshotTaken) {
+              recordNoteUndoSnapshot();
+              dragSnapshotTaken = true;
+            }
+            const rect = surface.getBoundingClientRect();
+            const relX = ((e.clientX - rect.left) / rect.width) * 100;
+            const relY = ((e.clientY - rect.top) / rect.height) * 100;
+            sticker.xPercent = Math.max(5, Math.min(95, relX));
+            sticker.yPercent = Math.max(5, Math.min(95, relY));
+            el.style.left = `${sticker.xPercent}%`;
+            el.style.top = `${sticker.yPercent}%`;
+          }
+        });
+
+        const endStickerPointer = (e) => {
+          e.stopPropagation();
+          clearTimeout(longPressTimer);
+          if (isDraggingSticker && dragSnapshotTaken) {
+            saveAppState();
+          }
+          isDraggingSticker = false;
+          dragSnapshotTaken = false;
+        };
+
+        el.addEventListener('pointerup', endStickerPointer);
+        el.addEventListener('pointercancel', endStickerPointer);
+
+        layer.appendChild(el);
+      });
+    }
+
+    function openStickerDeleteModal(stickerId) {
+      pendingDeleteStickerId = stickerId;
+      const modal = document.getElementById('sticker-delete-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function cancelStickerDelete() {
+      pendingDeleteStickerId = null;
+      const modal = document.getElementById('sticker-delete-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function confirmStickerDelete() {
+      if (!activeNoteDramaId || !pendingDeleteStickerId) {
+        cancelStickerDelete();
+        return;
+      }
+      recordNoteUndoSnapshot();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.stickers = (noteObj.stickers || []).filter((s) => s.id !== pendingDeleteStickerId);
+      saveAppState();
+      renderNoteStickers();
+      cancelStickerDelete();
+      showToast('Stiker dihapus.');
+    }
+
+    // =========================================================================
+    // VOICE NOTE (VN) ON UNIFIED DRAMA NOTE SHEET
+    // =========================================================================
+    async function toggleNoteVoiceRecording() {
+      if (!activeNoteDramaId) {
+        showToast('Buka salah satu lembar catatan drama dulu.');
+        return;
+      }
+
+      if (!isRecordingVoiceNote) {
+        try {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showToast('Browser tidak mendukung perekaman mikrofon. Gunakan "+ File Audio".');
+            return;
+          }
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedAudioChunks = [];
+          mediaRecorderInstance = new MediaRecorder(stream);
+
+          mediaRecorderInstance.ondataavailable = (ev) => {
+            if (ev.data && ev.data.size > 0) {
+              recordedAudioChunks.push(ev.data);
+            }
+          };
+
+          mediaRecorderInstance.onstop = async () => {
+            stream.getTracks().forEach((track) => track.stop());
+            const durationSec = Math.max(1, Math.round((Date.now() - voiceRecordStartTime) / 1000));
+            const blob = new Blob(recordedAudioChunks, { type: mediaRecorderInstance?.mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = () => {
+              if (typeof reader.result === 'string' && activeNoteDramaId) {
+                commitPendingTextSnapshot();
+                recordNoteUndoSnapshot();
+                const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+                noteObj.voiceNotes.push({
+                  id: `vn-${Date.now()}`,
+                  label: `VN ${noteObj.voiceNotes.length + 1} (${durationSec}d)`,
+                  audioDataUrl: reader.result,
+                  createdAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+                });
+                saveAppState();
+                renderNoteVoiceNotes();
+                showToast('Voice Note tersimpan di catatan!');
+              }
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          voiceRecordStartTime = Date.now();
+          mediaRecorderInstance.start();
+          isRecordingVoiceNote = true;
+          updateVoiceRecorderUI(true);
+          showToast('Merekam Voice Note... klik lagi untuk berhenti.');
+        } catch (err) {
+          console.error('Gagal merekam VN:', err);
+          showToast('Izin mikrofon ditolak atau tidak tersedia.');
+        }
+      } else {
+        isRecordingVoiceNote = false;
+        updateVoiceRecorderUI(false);
+        if (mediaRecorderInstance && mediaRecorderInstance.state !== 'inactive') {
+          mediaRecorderInstance.stop();
+        }
+      }
+    }
+
+    function updateVoiceRecorderUI(recording) {
+      const btn = document.getElementById('vn-record-btn');
+      const status = document.getElementById('vn-recorder-status');
+      if (btn) {
+        btn.innerHTML = recording
+          ? '<span>■</span><span>Stop Rekam</span>'
+          : '<span>●</span><span>Rekam VN</span>';
+        btn.className = recording
+          ? 'cheerful-btn px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold flex items-center gap-1.5 animate-pulse'
+          : 'cheerful-btn px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-2xs';
+      }
+      if (status) {
+        status.textContent = recording
+          ? 'Sedang merekam suara... tekan Stop Rekam untuk menyimpan.'
+          : 'Rekam suara kesan atau kutipan drama langsung di lembar catatan.';
+      }
+    }
+
+    async function handleUploadNoteVoiceFile(event) {
+      const file = event.target.files?.[0];
+      if (!file || !activeNoteDramaId) return;
+      const dataUrl = await readFileAsDataUrl(file);
+      commitPendingTextSnapshot();
+      recordNoteUndoSnapshot();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.voiceNotes.push({
+        id: `vn-${Date.now()}`,
+        label: file.name.replace(/\.[^/.]+$/, '').slice(0, 24) || `Audio ${noteObj.voiceNotes.length + 1}`,
+        audioDataUrl: dataUrl,
+        createdAt: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveAppState();
+      renderNoteVoiceNotes();
+      event.target.value = '';
+      showToast('File audio ditambahkan ke catatan!');
+    }
+
+    function deleteNoteVoiceNote(vnId) {
+      if (!activeNoteDramaId) return;
+      commitPendingTextSnapshot();
+      recordNoteUndoSnapshot();
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      noteObj.voiceNotes = (noteObj.voiceNotes || []).filter((v) => v.id !== vnId);
+      saveAppState();
+      renderNoteVoiceNotes();
+      showToast('Voice Note dihapus.');
+    }
+
+    function renderNoteVoiceNotes() {
+      const container = document.getElementById('note-voice-notes-list');
+      if (!container || !activeNoteDramaId) return;
+      const noteObj = ensureDramaNoteExists(activeNoteDramaId);
+      const list = Array.isArray(noteObj.voiceNotes) ? noteObj.voiceNotes : [];
+
+      if (!list.length) {
+        container.innerHTML = `<div class="col-span-full text-xs text-sky-700/80">Belum ada Voice Note di drama ini.</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map((vn) => `
+          <div class="rounded-xl bg-white border border-sky-200 p-2.5 space-y-1.5 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-800 truncate">🎙️ ${escapeAttr(vn.label)}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[10px] text-slate-400">${escapeAttr(vn.createdAt || '')}</span>
+                <button
+                  type="button"
+                  onclick="deleteNoteVoiceNote('${vn.id}')"
+                  class="text-xs font-bold text-rose-500 hover:text-rose-700"
+                  title="Hapus VN"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+            <audio controls src="${escapeAttr(vn.audioDataUrl)}" class="w-full h-8"></audio>
+          </div>
+        `)
+        .join('');
+    }
+
+    // =========================================================================
+    // BACKUP & RESTORE (WITH SAFE CONFIRMATION)
+    // =========================================================================
+    function exportBackupData() {
+      try {
+        const payload = {
+          app: "Zidna's Drama Diary",
+          exportedAt: new Date().toISOString(),
+          data: appState
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `zidnas-drama-diary-backup-${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('File Backup berhasil diunduh!');
+      } catch (err) {
+        console.error('Gagal backup:', err);
+        showToast('Gagal membuat file backup.');
+      }
+    }
+
+    async function importBackupData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const restoreLabel = event.target.closest('label');
+      if (restoreLabel && restoreLabel.dataset.armed !== 'true') {
+        restoreLabel.dataset.armed = 'true';
+        restoreLabel.dataset.pendingFileName = file.name;
+        showToast(`Klik Restore lagi untuk memuat "${file.name}" dan menimpa data saat ini.`);
+        setTimeout(() => {
+          if (restoreLabel) {
+            restoreLabel.dataset.armed = 'false';
+            restoreLabel.dataset.pendingFileName = '';
+          }
+        }, 4500);
+        event.target.value = '';
+        return;
+      }
+
+      if (restoreLabel) {
+        restoreLabel.dataset.armed = 'false';
+      }
+
+      try {
+        const text = await readFileAsDataUrl(file).then(async () => await file.text());
+        const parsed = JSON.parse(text);
+        const incoming = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+        if (!incoming || !Array.isArray(incoming.dramas)) {
+          showToast('Format file backup tidak valid.');
+          event.target.value = '';
+          return;
+        }
+
+        const base = createDefaultState();
+        appState = {
+          ...base,
+          ...incoming,
+          categories: Array.isArray(incoming.categories) && incoming.categories.length ? incoming.categories : base.categories,
+          savedSongs: Array.isArray(incoming.savedSongs) ? incoming.savedSongs : [],
+          dramas: incoming.dramas,
+          watchlist: Array.isArray(incoming.watchlist) ? incoming.watchlist : [],
+          dramaNotes: incoming.dramaNotes && typeof incoming.dramaNotes === 'object' ? incoming.dramaNotes : {}
+        };
+        appState.dramas.forEach((d) => ensureDramaNoteExists(d.id));
+        saveAppState();
+
+        activeNoteDramaId = null;
+        noteUndoStack = [];
+        renderSavedSongs();
+        syncNowPlayingUI(true);
+        populateCategorySelects();
+        renderCategoryPills();
+        renderDramaCards();
+        renderWatchlistItems();
+        drawSpinWheel();
+        renderNotesDramaGrid();
+        updateHomeCounts();
+        showToast('Data berhasil dipulihkan dari Backup!');
+      } catch (err) {
+        console.error('Gagal restore:', err);
+        showToast('Gagal membaca file backup JSON.');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      initNoteDrawingEvents();
+      syncNowPlayingUI(true);
+      renderSavedSongs();
+      populateCategorySelects();
+      renderCategoryPills();
+      renderDramaCards();
+      renderNewDramaCastRows();
+      renderWatchlistItems();
+      drawSpinWheel();
+      renderNotesDramaGrid();
+      updateHomeCounts();
+      navigateTo('home');
+    });
+
+    window.addEventListener('resize', () => {
+      if (activePage === 'notes' && activeNoteDramaId) {
+        resizeNoteCanvasToSurface(true);
+      }
+    });
+  </script>
+</body>
+</html>
